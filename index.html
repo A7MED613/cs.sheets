@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cybersecurity Interactive Quiz — Sheet 1, Sheet 2, Sheet 3 &amp; Sheet 4</title>
+  <title>Cybersecurity Interactive Quiz — Sheet Selector &amp; Practice</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -61,110 +61,187 @@
               <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Cybersecurity Interactive Quiz</h1>
               <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 select-none">By B7R</span>
             </div>
-            <p class="text-xs text-slate-400">Sheet 1 (Lec 1 &amp; 2), Sheet 2 (Lec 3 &amp; 4), Sheet 3 (Lec 5 &amp; 6) &amp; Sheet 4 (Lec 7 &amp; 8) • 136 Questions</p>
+            <p id="headerSubtitle" class="text-xs text-slate-400">Select a sheet to start • 4 Sheets • 136 Questions</p>
           </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <button id="shuffleBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-xs sm:text-sm font-medium text-cyan-200 transition active:scale-95">
+          <button id="backToSheetsBtn" type="button" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-100 transition active:scale-95">
             <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            Shuffle / خلط الأسئلة
+            الشيتات / Sheets
           </button>
-          <button id="resetBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition active:scale-95">
-          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          Reset Quiz / إعادة البدء
-        </button>
+          <button id="resetBtn" type="button" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition active:scale-95">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset / إعادة
+          </button>
         </div>
       </div>
 
-      <!-- Live Scoreboard -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
-          <span class="text-xs text-slate-400">Answered</span>
-          <span id="statAnswered" class="text-sm font-bold text-cyan-400">0 / 136</span>
+      <!-- Live Scoreboard (Visible ONLY inside a sheet quiz) -->
+      <div id="quizScoreboard" class="hidden mt-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Answered</span>
+            <span id="statAnswered" class="text-sm font-bold text-cyan-400">0 / 0</span>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-emerald-500/20 px-3 py-2 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Correct</span>
+            <span id="statCorrect" class="text-sm font-bold text-emerald-400">0</span>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-rose-500/20 px-3 py-2 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Wrong</span>
+            <span id="statWrong" class="text-sm font-bold text-rose-400">0</span>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Sheet Score</span>
+            <span id="statScore" class="text-sm font-bold text-white">0%</span>
+          </div>
         </div>
-        <div class="rounded-xl bg-slate-900/90 border border-emerald-500/20 px-3 py-2 flex items-center justify-between">
-          <span class="text-xs text-slate-400">Correct</span>
-          <span id="statCorrect" class="text-sm font-bold text-emerald-400">0</span>
-        </div>
-        <div class="rounded-xl bg-slate-900/90 border border-rose-500/20 px-3 py-2 flex items-center justify-between">
-          <span class="text-xs text-slate-400">Wrong</span>
-          <span id="statWrong" class="text-sm font-bold text-rose-400">0</span>
-        </div>
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
-          <span class="text-xs text-slate-400">Score</span>
-          <span id="statScore" class="text-sm font-bold text-white">0%</span>
-        </div>
-      </div>
 
-      <!-- Progress Bar -->
-      <div class="mt-3">
-        <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        <!-- Progress Bar -->
+        <div class="mt-3">
+          <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
-    <!-- Filter Controls -->
-    <section class="mb-6 space-y-3">
-      <!-- Sheet Tabs -->
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Sheet Filter">
-        <button data-sheet="all" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-cyan-500/20 border-cyan-400 text-cyan-300">
-          All Questions (136)
-        </button>
-        <button data-sheet="1" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          Sheet 1: Lec 1 &amp; 2 (32)
-        </button>
-        <button data-sheet="2" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          Sheet 2: Lec 3 &amp; 4 (32)
-        </button>
-        <button data-sheet="3" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          Sheet 3: Lec 5 &amp; 6 (32)
-        </button>
-        <button data-sheet="4" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          Sheet 4: Lec 7 &amp; 8 (40)
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7">
+
+    <!-- ==================== VIEW 1: SHEET LOBBY ==================== -->
+    <section id="lobbyView" class="space-y-6 fade-in">
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-white ar-text">عايز تحل أسئلة أنهي شيت؟</h2>
+          <p class="text-sm text-slate-400 ar-text">اختر شيت واحد للبدء. كل شيت له درجته المستقلة وأعلى درجة محفوظة على جهازك.</p>
+        </div>
+        <button id="clearHistoryBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/40 text-xs font-semibold text-slate-300 hover:text-rose-200 transition">
+          مسح سجل الدرجات
         </button>
       </div>
 
-      <!-- Question Type Sub-filters -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-medium text-slate-400 mr-1">Type:</span>
-        <button data-type="all" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900">
-          All
-        </button>
-        <button data-type="mcq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          Multiple Choice (MCQ)
-        </button>
-        <button data-type="tf" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-          True / False
-        </button>
-        <span id="visibleCount" class="ml-auto text-xs text-slate-400">Showing 136 questions</span>
-      </div>
+      <div id="sheetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- Questions Container -->
-    <div id="questionsContainer" class="space-y-4"></div>
+    <!-- ==================== VIEW 2: QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden space-y-5 fade-in">
+      <!-- Active Sheet Banner + Type Sub-filters (NO sheet switcher tabs here) -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="activeSheetBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Sheet 1</span>
+            <h2 id="activeSheetTitle" class="text-lg font-bold text-white">Lectures 1 &amp; 2</h2>
+          </div>
+          <p id="activeSheetBestText" class="text-xs text-slate-400 mt-1 ar-text">أعلى درجة سابقة: لم يُحل بعد</p>
+        </div>
 
-    <!-- Empty State Fallback -->
-    <div id="emptyState" class="hidden text-center py-12 text-slate-400">
-      No questions match the selected filter.
-    </div>
+        <!-- Question Type Sub-filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-type="all" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900">
+            All
+          </button>
+          <button data-type="mcq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+            MCQ
+          </button>
+          <button data-type="tf" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+            True / False
+          </button>
+          <span id="visibleCount" class="text-xs text-slate-400 ml-1">0 questions</span>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Empty State Fallback -->
+      <div id="emptyState" class="hidden text-center py-12 text-slate-400">
+        No questions match the selected filter.
+      </div>
+
+      <!-- Sheet Summary Card (Shown once all questions of the active sheet are answered) -->
+      <div id="sheetSummaryCard" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/40 border border-cyan-500/40 p-6 shadow-xl fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-400">Sheet Completed / انتهى الشيت</p>
+            <h3 id="summaryTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1 ar-text">الدرجة النهائية للشيت</h3>
+          </div>
+          <div id="summaryRecordBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ar-text">
+            تم حفظ النتيجة
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+            <p class="text-xs text-slate-400 ar-text">درجة هذه المحاولة</p>
+            <p id="summaryScore" class="text-2xl font-extrabold text-cyan-300 mt-1">0 / 0 (0%)</p>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-emerald-500/25 p-4">
+            <p class="text-xs text-slate-400 ar-text">أعلى درجة جبتها في الشيت ده</p>
+            <p id="summaryBest" class="text-2xl font-extrabold text-emerald-400 mt-1">0 / 0 (0%)</p>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+            <p class="text-xs text-slate-400 ar-text">عدد المحاولات المكتملة</p>
+            <p id="summaryAttempts" class="text-2xl font-extrabold text-white mt-1">1</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-sm font-bold text-slate-200 ar-text">اختار الشيت اللي عايز تحله بعد ده:</p>
+          <div id="nextSheetButtons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Completion Pop-up Modal -->
+  <div id="completeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-cyan-500/40 p-6 shadow-2xl fade-in space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ar-text">انتهى الشيت</span>
+          <h2 id="completeModalTitle" class="text-xl font-extrabold text-white mt-2 ar-text">درجتك النهائية</h2>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-2 ar-text">
+        <p class="text-sm text-slate-400">درجتك في هذا الشيت:</p>
+        <p id="completeScoreText" class="text-3xl font-extrabold text-cyan-300">0 / 0 (0%)</p>
+        <p id="completeBestText" class="text-xs text-emerald-400 font-semibold">أعلى درجة في الشيت: 0 / 0 (0%)</p>
+      </div>
+
+      <div class="space-y-2.5 ar-text">
+        <p class="text-sm font-bold text-slate-200">هل تريد المحاولة مرة أخرى أم حل شيت آخر؟</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="retrySheetBtn" type="button" class="w-full px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-bold text-white transition active:scale-95">
+            المحاولة مرة أخرى
+          </button>
+          <button id="chooseAnotherSheetBtn" type="button" class="w-full px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-bold text-slate-100 transition active:scale-95">
+            حل شيت آخر
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Custom Confirmation Modal (No alert/confirm used) -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl fade-in">
-      <h2 class="text-lg font-bold text-white">Reset Quiz?</h2>
-      <p class="mt-2 text-sm text-slate-300">This will clear all your answers and reset your score to 0.</p>
-      <p class="mt-1 text-sm text-slate-400 ar-text">سيؤدي هذا إلى مسح جميع إجاباتك وإعادة النتيجة إلى صفر.</p>
+      <h2 class="text-lg font-bold text-white">Reset Sheet?</h2>
+      <p class="mt-2 text-sm text-slate-300">This will clear your current answers in this sheet (your saved best score stays).</p>
+      <p class="mt-1 text-sm text-slate-400 ar-text">سيتم مسح إجاباتك الحالية في هذا الشيت فقط (أعلى درجة محفوظة تبقى كما هي).</p>
       <div class="mt-5 flex items-center justify-end gap-2">
         <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 transition">
           Cancel
@@ -176,8 +253,8 @@
     </div>
   </div>
 
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8 space-y-2">
-    <p>Cybersecurity Interactive Quiz • Cisco Lectures 1–8 • Built for instant feedback &amp; bilingual revision.</p>
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-10 space-y-2">
+    <p>Cybersecurity Interactive Quiz • Cisco Lectures 1–8 • Per-sheet scoring &amp; bilingual revision.</p>
     <p class="text-slate-400 tracking-wide">
       By
       <span class="ml-1 inline-block font-extrabold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">B7R</span>
@@ -185,7 +262,13 @@
   </footer>
 
   <script>
-    // Full Question Bank: 136 Questions (32 Sheet 1 + 32 Sheet 2 + 32 Sheet 3 + 40 Sheet 4)
+    const SHEET_META = {
+      1: { num: 1, title: 'Lectures 1 & 2', label: 'Sheet 1', badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' },
+      2: { num: 2, title: 'Lectures 3 & 4', label: 'Sheet 2', badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
+      3: { num: 3, title: 'Lectures 5 & 6', label: 'Sheet 3', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+      4: { num: 4, title: 'Lectures 7 & 8', label: 'Sheet 4', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+    };
+
     const QUESTIONS = [
       // ==================== SHEET 1: Lectures 1 & 2 (MCQ 1-20) ====================
       {
@@ -1612,13 +1695,39 @@
       },
     ];
 
-    // App State
-    let activeSheet = 'all';
-    let activeType = 'all';
-    const userAnswers = {};
+    const STORAGE_KEY = 'b7r_cyber_quiz_sheet_stats_v1';
     const LETTERS = ['A', 'B', 'C', 'D'];
 
-    // Fisher-Yates shuffle (in-place)
+    // App State
+    let currentView = 'lobby'; // 'lobby' | 'quiz'
+    let activeSheet = null;    // 1 | 2 | 3 | 4
+    let activeType = 'all';    // 'all' | 'mcq' | 'tf'
+    const userAnswers = {};    // { [qid]: selectedKey }
+    const sheetAttemptRecorded = {}; // { [sheetNum]: boolean }
+
+    function loadSavedStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return typeof parsed === 'object' && parsed !== null ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    let savedStats = loadSavedStats();
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStats));
+      } catch (_) {}
+    }
+
+    function getSheetQuestions(sheetNum) {
+      return QUESTIONS.filter(q => q.sheet === sheetNum);
+    }
+
     function shuffleArray(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1627,10 +1736,12 @@
       return arr;
     }
 
-    // Shuffle both question order and MCQ option order (updating correct answer key)
-    function shuffleQuizData() {
-      shuffleArray(QUESTIONS);
-      for (const q of QUESTIONS) {
+    function shuffleSheetQuestions(sheetNum) {
+      const sheetQs = getSheetQuestions(sheetNum);
+      const indices = sheetQs.map(q => QUESTIONS.indexOf(q));
+      const shuffledQs = shuffleArray([...sheetQs]);
+
+      for (const q of shuffledQs) {
         if (q.type === 'mcq' && Array.isArray(q.options)) {
           const correctText = q.options.find(opt => opt.key === q.ans)?.text;
           const shuffledTexts = shuffleArray(q.options.map(opt => opt.text));
@@ -1644,31 +1755,28 @@
           }
         }
       }
+
+      indices.forEach((globalIdx, i) => {
+        QUESTIONS[globalIdx] = shuffledQs[i];
+      });
     }
 
-    // DOM Elements
-    const questionsContainer = document.getElementById('questionsContainer');
-    const emptyState = document.getElementById('emptyState');
-    const visibleCountEl = document.getElementById('visibleCount');
-    const statAnsweredEl = document.getElementById('statAnswered');
-    const statCorrectEl = document.getElementById('statCorrect');
-    const statWrongEl = document.getElementById('statWrong');
-    const statScoreEl = document.getElementById('statScore');
-    const progressBarEl = document.getElementById('progressBar');
-    const resetModal = document.getElementById('resetModal');
+    function clearSheetAnswers(sheetNum) {
+      for (const q of getSheetQuestions(sheetNum)) {
+        delete userAnswers[q.id];
+      }
+      sheetAttemptRecorded[sheetNum] = false;
+      completePopupShownForAttempt = false;
+    }
 
-    // SVG Icons
-    const checkIcon = `<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-    const xIcon = `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
-
-    // Update live scoreboard & progress bar
-    function updateStats() {
-      const total = QUESTIONS.length;
+    function computeSheetProgress(sheetNum) {
+      const qs = getSheetQuestions(sheetNum);
+      const total = qs.length;
       let answered = 0;
       let correct = 0;
       let wrong = 0;
 
-      for (const q of QUESTIONS) {
+      for (const q of qs) {
         if (userAnswers[q.id] !== undefined) {
           answered++;
           if (userAnswers[q.id] === q.ans) correct++;
@@ -1676,8 +1784,174 @@
         }
       }
 
-      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-      const progressPct = Math.round((answered / total) * 100);
+      const pct = answered > 0 ? Math.round((correct / total) * 100) : 0;
+      const isComplete = total > 0 && answered === total;
+      return { total, answered, correct, wrong, pct, isComplete };
+    }
+
+    // DOM Elements
+    const lobbyView = document.getElementById('lobbyView');
+    const quizView = document.getElementById('quizView');
+    const sheetsGrid = document.getElementById('sheetsGrid');
+    const headerSubtitle = document.getElementById('headerSubtitle');
+    const quizScoreboard = document.getElementById('quizScoreboard');
+    const backToSheetsBtn = document.getElementById('backToSheetsBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const activeSheetBadge = document.getElementById('activeSheetBadge');
+    const activeSheetTitle = document.getElementById('activeSheetTitle');
+    const activeSheetBestText = document.getElementById('activeSheetBestText');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const visibleCountEl = document.getElementById('visibleCount');
+
+    const statAnsweredEl = document.getElementById('statAnswered');
+    const statCorrectEl = document.getElementById('statCorrect');
+    const statWrongEl = document.getElementById('statWrong');
+    const statScoreEl = document.getElementById('statScore');
+    const progressBarEl = document.getElementById('progressBar');
+
+    const sheetSummaryCard = document.getElementById('sheetSummaryCard');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryRecordBadge = document.getElementById('summaryRecordBadge');
+    const summaryScore = document.getElementById('summaryScore');
+    const summaryBest = document.getElementById('summaryBest');
+    const summaryAttempts = document.getElementById('summaryAttempts');
+    const nextSheetButtons = document.getElementById('nextSheetButtons');
+
+    const resetModal = document.getElementById('resetModal');
+    const completeModal = document.getElementById('completeModal');
+    const completeModalTitle = document.getElementById('completeModalTitle');
+    const completeScoreText = document.getElementById('completeScoreText');
+    const completeBestText = document.getElementById('completeBestText');
+    let completePopupShownForAttempt = false;
+
+    const checkIcon = `<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+    const xIcon = `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+
+    function renderLobby() {
+      const sheetNums = [1, 2, 3, 4];
+      sheetsGrid.innerHTML = sheetNums.map(num => {
+        const meta = SHEET_META[num];
+        const total = getSheetQuestions(num).length;
+        const rec = savedStats[num] || null;
+        const completedBefore = Boolean(rec && rec.attempts > 0);
+
+        const bestDisplay = completedBefore
+          ? `${rec.bestCorrect} / ${total} (${rec.bestPct}%)`
+          : 'لم يُحل بعد';
+
+        const lastDisplay = completedBefore && rec.lastCorrect !== undefined
+          ? `آخر درجة: ${rec.lastCorrect}/${total} (${rec.lastPct}%) • محاولات: ${rec.attempts}`
+          : 'جاهز للبدء';
+
+        const checkBadge = completedBefore
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">
+               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+               ${rec.bestPct}%
+             </span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 shrink-0">جديد</span>`;
+
+        const actionLabel = completedBefore ? 'إعادة محاولة' : 'ابدأ';
+
+        return `
+          <button
+            type="button"
+            data-start-sheet="${num}"
+            title="${actionLabel}"
+            aria-label="${meta.label} - ${actionLabel}"
+            class="sheet-card group text-left rounded-2xl bg-slate-900/85 hover:bg-slate-900 border ${completedBefore ? 'border-emerald-500/35 hover:border-emerald-400/70' : 'border-slate-800 hover:border-cyan-400/70'} p-5 transition-all duration-150 shadow-sm hover:shadow-lg hover:shadow-cyan-500/5 flex flex-col justify-between gap-4"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${meta.badgeClass}">${meta.label}</span>
+                <h3 class="text-lg font-bold text-white mt-2">${meta.title}</h3>
+                <p class="text-xs text-slate-400 mt-0.5">${total} Questions (MCQ &amp; True/False)</p>
+              </div>
+              ${checkBadge}
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-end justify-between gap-3">
+              <div class="ar-text">
+                <p class="text-[11px] text-slate-400">أعلى درجة جبتها</p>
+                <p class="text-base font-extrabold ${completedBefore ? 'text-emerald-400' : 'text-slate-300'}">${bestDisplay}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">${lastDisplay}</p>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl ${completedBefore ? 'bg-amber-500/15 group-hover:bg-amber-500/25 border-amber-500/40 text-amber-200' : 'bg-cyan-500/15 group-hover:bg-cyan-500/25 border-cyan-500/40 text-cyan-200'} border text-xs font-bold transition shrink-0">
+                ${actionLabel} ←
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openSheet(sheetNum) {
+      currentView = 'quiz';
+      activeSheet = sheetNum;
+      activeType = 'all';
+
+      // Reset type tabs UI
+      document.querySelectorAll('.type-tab').forEach(t => {
+        const active = t.dataset.type === 'all';
+        t.className = active
+          ? 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900'
+          : 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+      });
+
+      // Start fresh attempt for this sheet
+      clearSheetAnswers(sheetNum);
+      shuffleSheetQuestions(sheetNum);
+
+      lobbyView.classList.add('hidden');
+      quizView.classList.remove('hidden');
+      quizScoreboard.classList.remove('hidden');
+      backToSheetsBtn.classList.remove('hidden');
+      resetBtn.classList.remove('hidden');
+
+      const meta = SHEET_META[sheetNum];
+      headerSubtitle.textContent = `${meta.label}: ${meta.title} • Independent Sheet Score`;
+      activeSheetBadge.textContent = meta.label;
+      activeSheetBadge.className = `px-2.5 py-0.5 rounded-md text-xs font-bold border ${meta.badgeClass}`;
+      activeSheetTitle.textContent = meta.title;
+
+      updateActiveSheetBestLabel();
+      updateQuizStats();
+      renderQuestions();
+      renderSheetSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openLobby() {
+      currentView = 'lobby';
+      activeSheet = null;
+
+      quizView.classList.add('hidden');
+      lobbyView.classList.remove('hidden');
+      quizScoreboard.classList.add('hidden');
+      backToSheetsBtn.classList.add('hidden');
+      resetBtn.classList.add('hidden');
+
+      headerSubtitle.textContent = 'Select a sheet to start • 4 Sheets • 136 Questions';
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateActiveSheetBestLabel() {
+      if (!activeSheet) return;
+      const total = getSheetQuestions(activeSheet).length;
+      const rec = savedStats[activeSheet];
+      if (rec && rec.attempts > 0) {
+        activeSheetBestText.textContent = `أعلى درجة سابقة في الشيت: ${rec.bestCorrect} / ${total} (${rec.bestPct}%) • محاولات: ${rec.attempts}`;
+      } else {
+        activeSheetBestText.textContent = 'أعلى درجة سابقة: لم يُحل بعد';
+      }
+    }
+
+    function updateQuizStats() {
+      if (!activeSheet) return;
+      const { total, answered, correct, wrong, pct } = computeSheetProgress(activeSheet);
+      const progressPct = total > 0 ? Math.round((answered / total) * 100) : 0;
 
       statAnsweredEl.textContent = `${answered} / ${total}`;
       statCorrectEl.textContent = correct;
@@ -1686,19 +1960,85 @@
       progressBarEl.style.width = `${progressPct}%`;
     }
 
-    // Filter questions according to active tabs
-    function getFilteredQuestions() {
-      return QUESTIONS.filter(q => {
-        const sheetMatch = activeSheet === 'all' || String(q.sheet) === activeSheet;
-        const typeMatch = activeType === 'all' || q.type === activeType;
-        return sheetMatch && typeMatch;
-      });
+    function recordSheetAttemptIfComplete(sheetNum) {
+      const { total, correct, pct, isComplete } = computeSheetProgress(sheetNum);
+      if (!isComplete || sheetAttemptRecorded[sheetNum]) return;
+
+      sheetAttemptRecorded[sheetNum] = true;
+      const prev = savedStats[sheetNum] || { bestCorrect: 0, bestPct: 0, attempts: 0 };
+      const isNewBest = pct > prev.bestPct || (pct === prev.bestPct && correct > prev.bestCorrect);
+
+      savedStats[sheetNum] = {
+        bestCorrect: isNewBest ? correct : prev.bestCorrect,
+        bestPct: isNewBest ? pct : prev.bestPct,
+        lastCorrect: correct,
+        lastPct: pct,
+        attempts: (prev.attempts || 0) + 1,
+      };
+      saveStats();
+      updateActiveSheetBestLabel();
+      return isNewBest;
     }
 
-    // Render all visible question cards
+    function renderSheetSummary() {
+      if (!activeSheet) return;
+      const { total, correct, pct, isComplete } = computeSheetProgress(activeSheet);
+      if (!isComplete) {
+        sheetSummaryCard.classList.add('hidden');
+        return;
+      }
+
+      const isNewBest = recordSheetAttemptIfComplete(activeSheet);
+      const rec = savedStats[activeSheet];
+      const meta = SHEET_META[activeSheet];
+
+      summaryTitle.textContent = `الدرجة النهائية لـ ${meta.label} (${meta.title})`;
+      summaryScore.textContent = `${correct} / ${total} (${pct}%)`;
+      summaryBest.textContent = `${rec.bestCorrect} / ${total} (${rec.bestPct}%)`;
+      summaryAttempts.textContent = String(rec.attempts);
+      summaryRecordBadge.textContent = isNewBest ? 'رقم قياسي جديد في الشيت!' : 'تم حفظ النتيجة';
+
+      nextSheetButtons.innerHTML = [1, 2, 3, 4].map(num => {
+        const m = SHEET_META[num];
+        const r = savedStats[num];
+        const done = Boolean(r && r.attempts > 0);
+        const isCurrent = num === activeSheet;
+        return `
+          <button
+            type="button"
+            data-start-sheet="${num}"
+            class="rounded-xl border p-3 text-right ar-text transition ${isCurrent
+              ? 'bg-cyan-500/15 border-cyan-400 text-cyan-200'
+              : 'bg-slate-950/70 hover:bg-slate-800 border-slate-700 text-slate-200'}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold">${m.label}${isCurrent ? ' (إعادة)' : ''}</span>
+              ${done ? '<span class="text-emerald-400 text-xs font-bold">✓</span>' : ''}
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">${done ? `أعلى درجة: ${r.bestPct}%` : 'لم يُحل بعد'}</p>
+          </button>
+        `;
+      }).join('');
+
+      sheetSummaryCard.classList.remove('hidden');
+
+      if (!completePopupShownForAttempt) {
+        completePopupShownForAttempt = true;
+        completeModalTitle.textContent = `درجتك النهائية في ${meta.label}`;
+        completeScoreText.textContent = `${correct} / ${total} (${pct}%)`;
+        completeBestText.textContent = `أعلى درجة في الشيت: ${rec.bestCorrect} / ${total} (${rec.bestPct}%)`;
+        completeModal.classList.remove('hidden');
+      }
+    }
+
+    function getFilteredQuestions() {
+      if (!activeSheet) return [];
+      return getSheetQuestions(activeSheet).filter(q => activeType === 'all' || q.type === activeType);
+    }
+
     function renderQuestions() {
       const list = getFilteredQuestions();
-      visibleCountEl.textContent = `Showing ${list.length} question${list.length === 1 ? '' : 's'}`;
+      visibleCountEl.textContent = `${list.length} question${list.length === 1 ? '' : 's'}`;
 
       if (list.length === 0) {
         questionsContainer.innerHTML = '';
@@ -1710,23 +2050,13 @@
       questionsContainer.innerHTML = list.map(q => buildQuestionCard(q)).join('');
     }
 
-    // Build HTML for a single question card
     function buildQuestionCard(q) {
       const selected = userAnswers[q.id];
       const isAnswered = selected !== undefined;
       const isCorrect = isAnswered && selected === q.ans;
 
-      let sheetBadge = '';
-      if (q.sheet === 1) {
-        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Sheet 1</span>`;
-      } else if (q.sheet === 2) {
-        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Sheet 2</span>`;
-      } else if (q.sheet === 3) {
-        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Sheet 3</span>`;
-      } else {
-        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Sheet 4</span>`;
-      }
-
+      const meta = SHEET_META[q.sheet];
+      const sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${meta.badgeClass}">${meta.label}</span>`;
       const typeBadge = q.type === 'mcq'
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">MCQ</span>`
         : `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">T / F</span>`;
@@ -1809,7 +2139,15 @@
       `;
     }
 
-    // Handle option click with instant feedback (event delegation)
+    // Event delegation for sheet selection (lobby & summary)
+    document.addEventListener('click', (e) => {
+      const cardBtn = e.target.closest('[data-start-sheet]');
+      if (!cardBtn) return;
+      const num = Number(cardBtn.dataset.startSheet);
+      if (SHEET_META[num]) openSheet(num);
+    });
+
+    // Handle option click with instant feedback
     questionsContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('.option-btn');
       if (!btn || btn.disabled) return;
@@ -1819,9 +2157,8 @@
       if (userAnswers[qid] !== undefined) return;
 
       userAnswers[qid] = val;
-      updateStats();
+      updateQuizStats();
 
-      // Re-render only the clicked question card for snappy performance
       const q = QUESTIONS.find(item => item.id === qid);
       const oldCard = document.getElementById(`card-${qid}`);
       if (q && oldCard) {
@@ -1829,20 +2166,8 @@
         wrapper.innerHTML = buildQuestionCard(q).trim();
         oldCard.replaceWith(wrapper.firstChild);
       }
-    });
 
-    // Sheet filter tabs
-    document.querySelectorAll('.sheet-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        activeSheet = tab.dataset.sheet;
-        document.querySelectorAll('.sheet-tab').forEach(t => {
-          const active = t.dataset.sheet === activeSheet;
-          t.className = active
-            ? 'sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-cyan-500/20 border-cyan-400 text-cyan-300'
-            : 'sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
-        });
-        renderQuestions();
-      });
+      renderSheetSummary();
     });
 
     // Type sub-filter tabs
@@ -1859,35 +2184,40 @@
       });
     });
 
-    // Custom reset modal handlers
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-    });
-    document.getElementById('cancelResetBtn').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-    });
+    // Header navigation & controls
+    backToSheetsBtn.addEventListener('click', openLobby);
+
+    resetBtn.addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.add('hidden'));
     document.getElementById('confirmResetBtn').addEventListener('click', () => {
-      for (const key of Object.keys(userAnswers)) {
-        delete userAnswers[key];
-      }
+      if (!activeSheet) return;
+      clearSheetAnswers(activeSheet);
+      shuffleSheetQuestions(activeSheet);
       resetModal.classList.add('hidden');
-      shuffleQuizData();
-      updateStats();
+      updateQuizStats();
       renderQuestions();
+      renderSheetSummary();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Instant shuffle button
-    document.getElementById('shuffleBtn').addEventListener('click', () => {
-      shuffleQuizData();
-      renderQuestions();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('retrySheetBtn').addEventListener('click', () => {
+      completeModal.classList.add('hidden');
+      if (activeSheet) openSheet(activeSheet);
     });
 
-    // Initial shuffle & render
-    shuffleQuizData();
-    updateStats();
-    renderQuestions();
+    document.getElementById('chooseAnotherSheetBtn').addEventListener('click', () => {
+      completeModal.classList.add('hidden');
+      openLobby();
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      savedStats = {};
+      saveStats();
+      renderLobby();
+    });
+
+    // Initial render
+    renderLobby();
   </script>
 </body>
 </html>
