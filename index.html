@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Interactive Quiz — Sheet 1, Sheet 2, Sheet 3 &amp; Sheet 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.08), transparent 35%);
+    }
+    .ar-text {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Sticky Top Dashboard Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 9.74-8 11-4.5-1.26-8-6-8-11V7l8-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Cybersecurity Interactive Quiz</h1>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 select-none">By B7R</span>
+            </div>
+            <p class="text-xs text-slate-400">Sheet 1 (Lec 1 &amp; 2), Sheet 2 (Lec 3 &amp; 4), Sheet 3 (Lec 5 &amp; 6) &amp; Sheet 4 (Lec 7 &amp; 8) • 136 Questions</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button id="shuffleBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-xs sm:text-sm font-medium text-cyan-200 transition active:scale-95">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+            Shuffle / خلط الأسئلة
+          </button>
+          <button id="resetBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition active:scale-95">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset Quiz / إعادة البدء
+        </button>
+        </div>
+      </div>
+
+      <!-- Live Scoreboard -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Answered</span>
+          <span id="statAnswered" class="text-sm font-bold text-cyan-400">0 / 136</span>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-emerald-500/20 px-3 py-2 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Correct</span>
+          <span id="statCorrect" class="text-sm font-bold text-emerald-400">0</span>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-rose-500/20 px-3 py-2 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Wrong</span>
+          <span id="statWrong" class="text-sm font-bold text-rose-400">0</span>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Score</span>
+          <span id="statScore" class="text-sm font-bold text-white">0%</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Filter Controls -->
+    <section class="mb-6 space-y-3">
+      <!-- Sheet Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Sheet Filter">
+        <button data-sheet="all" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-cyan-500/20 border-cyan-400 text-cyan-300">
+          All Questions (136)
+        </button>
+        <button data-sheet="1" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          Sheet 1: Lec 1 &amp; 2 (32)
+        </button>
+        <button data-sheet="2" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          Sheet 2: Lec 3 &amp; 4 (32)
+        </button>
+        <button data-sheet="3" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          Sheet 3: Lec 5 &amp; 6 (32)
+        </button>
+        <button data-sheet="4" class="sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          Sheet 4: Lec 7 &amp; 8 (40)
+        </button>
+      </div>
+
+      <!-- Question Type Sub-filters -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-slate-400 mr-1">Type:</span>
+        <button data-type="all" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900">
+          All
+        </button>
+        <button data-type="mcq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          Multiple Choice (MCQ)
+        </button>
+        <button data-type="tf" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
+          True / False
+        </button>
+        <span id="visibleCount" class="ml-auto text-xs text-slate-400">Showing 136 questions</span>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4"></div>
+
+    <!-- Empty State Fallback -->
+    <div id="emptyState" class="hidden text-center py-12 text-slate-400">
+      No questions match the selected filter.
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal (No alert/confirm used) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl fade-in">
+      <h2 class="text-lg font-bold text-white">Reset Quiz?</h2>
+      <p class="mt-2 text-sm text-slate-300">This will clear all your answers and reset your score to 0.</p>
+      <p class="mt-1 text-sm text-slate-400 ar-text">سيؤدي هذا إلى مسح جميع إجاباتك وإعادة النتيجة إلى صفر.</p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8 space-y-2">
+    <p>Cybersecurity Interactive Quiz • Cisco Lectures 1–8 • Built for instant feedback &amp; bilingual revision.</p>
+    <p class="text-slate-400 tracking-wide">
+      By
+      <span class="ml-1 inline-block font-extrabold tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">B7R</span>
+    </p>
+  </footer>
+
+  <script>
+    // Full Question Bank: 136 Questions (32 Sheet 1 + 32 Sheet 2 + 32 Sheet 3 + 40 Sheet 4)
+    const QUESTIONS = [
+      // ==================== SHEET 1: Lectures 1 & 2 (MCQ 1-20) ====================
+      {
+        id: 's1-q1', sheet: 1, num: 1, type: 'mcq',
+        q: 'What is another common name for a "rogue" wireless hotspot that poses as a genuine network?',
+        options: [
+          { key: 'A', text: 'Black Hat' },
+          { key: 'B', text: 'Evil Twin' },
+          { key: 'C', text: 'Script Kiddie' },
+          { key: 'D', text: 'Stuxnet' },
+        ],
+        ans: 'B',
+        exp: 'الشبكة اللاسلكية الوهمية التي تنتحل صفة شبكة حقيقية تُعرف باسم Evil Twin.',
+        expEn: 'A rogue wireless hotspot impersonating a legitimate network is commonly called an Evil Twin.'
+      },
+      {
+        id: 's1-q2', sheet: 1, num: 2, type: 'mcq',
+        q: 'Employees are frequently lured into opening malicious attachments that install which type of malware?',
+        options: [
+          { key: 'A', text: 'Adware' },
+          { key: 'B', text: 'Spyware' },
+          { key: 'C', text: 'Ransomware' },
+          { key: 'D', text: 'Rootkits' },
+        ],
+        ans: 'C',
+        exp: 'برامج الفدية (Ransomware) تقوم بتشفير بيانات الشركة والمطالبة بفدية مالية.',
+        expEn: 'Ransomware is commonly delivered via malicious attachments and encrypts files to demand payment.'
+      },
+      {
+        id: 's1-q3', sheet: 1, num: 3, type: 'mcq',
+        q: 'What is the primary baseline motivation for organized cybercrime groups?',
+        options: [
+          { key: 'A', text: 'Political protest' },
+          { key: 'B', text: 'Financial gain' },
+          { key: 'C', text: 'Industrial spying' },
+          { key: 'D', text: 'Personal fame' },
+        ],
+        ans: 'B',
+        exp: 'الدافع الأساسي لجماعات الجريمة المنظمة هو الكسب المادي (Financial gain).',
+        expEn: 'Organized cybercrime groups are primarily motivated by financial gain.'
+      },
+      {
+        id: 's1-q4', sheet: 1, num: 4, type: 'mcq',
+        q: 'Which specific malware famously infected USB drives and targeted Siemens Step 7 software on PLCs?',
+        options: [
+          { key: 'A', text: 'WannaCry' },
+          { key: 'B', text: 'ILOVEYOU' },
+          { key: 'C', text: 'Stuxnet' },
+          { key: 'D', text: 'Zeus' },
+        ],
+        ans: 'C',
+        exp: 'دودة Stuxnet استهدفت أنظمة التحكم الصناعي Siemens Step 7 PLCs عبر فلاشات USB.',
+        expEn: 'Stuxnet famously spread via USB drives and targeted Siemens Step 7 software on PLCs.'
+      },
+      {
+        id: 's1-q5', sheet: 1, num: 5, type: 'mcq',
+        q: 'Threat actors who have little to no skill and rely entirely on existing internet tools are called:',
+        options: [
+          { key: 'A', text: 'Hacktivists' },
+          { key: 'B', text: 'State-sponsored groups' },
+          { key: 'C', text: 'Amateurs (Script Kiddies)' },
+          { key: 'D', text: 'Threat Hunters' },
+        ],
+        ans: 'C',
+        exp: 'الهواة أو Script Kiddies هم قليلو الخبرة ويعتمدون على أدوات جاهزة من الإنترنت.',
+        expEn: 'Amateurs (script kiddies) have limited skill and rely on pre-existing tools found online.'
+      },
+      {
+        id: 's1-q6', sheet: 1, num: 6, type: 'mcq',
+        q: 'A hacker who publicly disrupts web services using DDoS attacks to protest political ideas is a:',
+        options: [
+          { key: 'A', text: 'Standard User' },
+          { key: 'B', text: 'Hacktivist' },
+          { key: 'C', text: 'Alert Analyst' },
+          { key: 'D', text: 'Crime Group Leader' },
+        ],
+        ans: 'B',
+        exp: 'نشطاء القرصنة (Hacktivists) يعطّلون الخدمات احتجاجاً على أفكار سياسية أو اجتماعية.',
+        expEn: 'Hacktivists disrupt services—such as with DDoS attacks—to protest political or social causes.'
+      },
+      {
+        id: 's1-q7', sheet: 1, num: 7, type: 'mcq',
+        q: "Which category of data includes an individual's name, social security number, and birthdate?",
+        options: [
+          { key: 'A', text: 'Protected Health Information (PHI)' },
+          { key: 'B', text: 'Personal Security Information (PSI)' },
+          { key: 'C', text: 'Personally Identifiable Information (PII)' },
+          { key: 'D', text: 'Protected Infrastructure Data (PID)' },
+        ],
+        ans: 'C',
+        exp: 'معلومات التعرف الشخصية (PII) تحدد هوية الشخص مباشرة مثل الاسم والرقم القومي وتاريخ الميلاد.',
+        expEn: 'Personally Identifiable Information (PII) directly identifies an individual, such as name, SSN, and birthdate.'
+      },
+      {
+        id: 's1-q8', sheet: 1, num: 8, type: 'mcq',
+        q: 'Electronic Medical Records (EMRs) managed by healthcare professionals contain:',
+        options: [
+          { key: 'A', text: 'PSI' },
+          { key: 'B', text: 'PHI' },
+          { key: 'C', text: 'DOS' },
+          { key: 'D', text: 'SIEM' },
+        ],
+        ans: 'B',
+        exp: 'السجلات الطبية الإلكترونية تحتوي على المعلومات الصحية المحمية (PHI).',
+        expEn: 'Electronic Medical Records (EMRs) contain Protected Health Information (PHI).'
+      },
+      {
+        id: 's1-q9', sheet: 1, num: 9, type: 'mcq',
+        q: 'Usernames, passwords, and security PINs fall under which specific data type?',
+        options: [
+          { key: 'A', text: 'PII' },
+          { key: 'B', text: 'PHI' },
+          { key: 'C', text: 'PSI' },
+          { key: 'D', text: 'PLC' },
+        ],
+        ans: 'C',
+        exp: 'معلومات الأمان الشخصية (PSI) تشمل أسماء المستخدمين وكلمات المرور وأكواد الدخول.',
+        expEn: 'Usernames, passwords, and PINs are categorized as Personal Security Information (PSI).'
+      },
+      {
+        id: 's1-q10', sheet: 1, num: 10, type: 'mcq',
+        q: 'According to security principles, a major driver of "Lost Competitive Advantage" for corporations is a loss of:',
+        options: [
+          { key: 'A', text: 'Internet speed' },
+          { key: 'B', text: 'Customer trust' },
+          { key: 'C', text: 'Hard drive space' },
+          { key: 'D', text: 'Standard user accounts' },
+        ],
+        ans: 'B',
+        exp: 'فقدان ثقة العملاء (Customer trust) عند تسريب البيانات يؤدي لفقدان الميزة التنافسية.',
+        expEn: 'Data breaches erode customer trust, which is a major driver of lost competitive advantage.'
+      },
+      {
+        id: 's1-q11', sheet: 1, num: 11, type: 'mcq',
+        q: 'Which role within a Security Operations Center (SOC) is responsible for monitoring incoming alerts?',
+        options: [
+          { key: 'A', text: 'SOC Manager' },
+          { key: 'B', text: 'Tier 1 Alert Analyst' },
+          { key: 'C', text: 'Tier 2 Incident Responder' },
+          { key: 'D', text: 'Tier 3 Threat Hunter' },
+        ],
+        ans: 'B',
+        exp: 'محلل التنبيهات (Tier 1 Alert Analyst) يراقب التنبيهات الواردة ويتحقق منها.',
+        expEn: 'Tier 1 Alert Analysts monitor, triage, and investigate incoming security alerts.'
+      },
+      {
+        id: 's1-q12', sheet: 1, num: 12, type: 'mcq',
+        q: 'Which SOC professional actively hunts for hidden threats that are already inside the network?',
+        options: [
+          { key: 'A', text: 'Tier 1 Alert Analyst' },
+          { key: 'B', text: 'Tier 2 Incident Responder' },
+          { key: 'C', text: 'Tier 3 Threat Hunter' },
+          { key: 'D', text: 'Standard User' },
+        ],
+        ans: 'C',
+        exp: 'صائد التهديدات (Tier 3 Threat Hunter) يبحث عن التهديدات المخفية داخل الشبكة.',
+        expEn: 'Tier 3 Threat Hunters proactively search for stealthy threats already inside the network.'
+      },
+      {
+        id: 's1-q13', sheet: 1, num: 13, type: 'mcq',
+        q: 'What centralized architecture system does a SOC use to collect, filter, and analyze firewalls and system logs?',
+        options: [
+          { key: 'A', text: 'MS-DOS' },
+          { key: 'B', text: 'SIEM' },
+          { key: 'C', text: 'netstat' },
+          { key: 'D', text: 'Router Interface' },
+        ],
+        ans: 'B',
+        exp: 'نظام SIEM يجمع ويصفي ويحلل بيانات الجدران النارية والسجلات والأحداث الأمنية.',
+        expEn: 'A SIEM centralizes collection, filtering, and analysis of firewall, host, and security logs.'
+      },
+      {
+        id: 's1-q14', sheet: 1, num: 14, type: 'mcq',
+        q: 'The metric that tracks how long an attacker has unauthorized network access before being stopped is:',
+        options: [
+          { key: 'A', text: 'Mean Time to Detect (MTTD)' },
+          { key: 'B', text: 'Time to Control' },
+          { key: 'C', text: 'Dwell Time' },
+          { key: 'D', text: 'Round Trip Time' },
+        ],
+        ans: 'C',
+        exp: 'Dwell Time يقيس مدة بقاء المهاجم داخل الشبكة قبل اكتشافه وإيقافه.',
+        expEn: 'Dwell time measures how long an attacker remains inside a network before detection and containment.'
+      },
+      {
+        id: 's1-q15', sheet: 1, num: 15, type: 'mcq',
+        q: 'Balancing strong network defensive controls without interrupting regular workflow is a tradeoff between:',
+        options: [
+          { key: 'A', text: 'Hardware vs. Software' },
+          { key: 'B', text: 'Security vs. Availability' },
+          { key: 'C', text: 'IPv4 vs. IPv6' },
+          { key: 'D', text: 'Windows vs. DOS' },
+        ],
+        ans: 'B',
+        exp: 'التوازن يكون بين الأمان (Security) وإتاحة الخدمة (Availability).',
+        expEn: 'Strong controls must be balanced against availability so legitimate operations are not disrupted.'
+      },
+      {
+        id: 's1-q16', sheet: 1, num: 16, type: 'mcq',
+        q: '64-bit Windows operating systems are backward-compatible with older 32-bit software programs.',
+        options: [
+          { key: 'A', text: 'True, but 64-bit software cannot run on 32-bit hardware' },
+          { key: 'B', text: 'True, and 64-bit software can run on 32-bit hardware' },
+          { key: 'C', text: 'False, they share zero compatibility' },
+          { key: 'D', text: 'False, unless using MS-DOS mode' },
+        ],
+        ans: 'A',
+        exp: 'أنظمة 64-bit تشغّل برامج 32-bit، لكن العكس غير ممكن.',
+        expEn: '64-bit Windows can run 32-bit software for backward compatibility, whereas 64-bit software cannot run on 32-bit hardware.'
+      },
+      {
+        id: 's1-q17', sheet: 1, num: 17, type: 'mcq',
+        q: 'What tool displays active inbound/outbound TCP network connections with their associated PIDs?',
+        options: [
+          { key: 'A', text: 'Event Viewer' },
+          { key: 'B', text: 'Windows Update' },
+          { key: 'C', text: 'netstat -abno' },
+          { key: 'D', text: 'show ip arp' },
+        ],
+        ans: 'C',
+        exp: 'الأمر netstat -abno يعرض اتصالات TCP النشطة مع معرّف العملية PID.',
+        expEn: 'netstat -abno lists active TCP connections along with executable names and Process IDs (PIDs).'
+      },
+      {
+        id: 's1-q18', sheet: 1, num: 18, type: 'mcq',
+        q: 'In Windows Event Viewer, critical warnings and system errors from all logs are gathered into:',
+        options: [
+          { key: 'A', text: 'Windows Update History' },
+          { key: 'B', text: 'Local Security Policy' },
+          { key: 'C', text: 'Administrative Events Custom View' },
+          { key: 'D', text: 'System Shading Settings' },
+        ],
+        ans: 'C',
+        exp: 'Administrative Events تجمع الأخطاء والتحذيرات الحرجة من جميع السجلات.',
+        expEn: 'Administrative Events in Windows Event Viewer aggregates errors, warnings, and critical events across logs.'
+      },
+      {
+        id: 's1-q19', sheet: 1, num: 19, type: 'mcq',
+        q: 'Code updates published by manufacturers to fix a newly discovered exploit or worm are called:',
+        options: [
+          { key: 'A', text: 'Hotspots' },
+          { key: 'B', text: 'Patches' },
+          { key: 'C', text: 'Traces' },
+          { key: 'D', text: 'Frames' },
+        ],
+        ans: 'B',
+        exp: 'التحديثات الأمنية لسد الثغرات تُسمى Patches.',
+        expEn: 'Vendors release patches to remediate newly discovered vulnerabilities and exploits.'
+      },
+      {
+        id: 's1-q20', sheet: 1, num: 20, type: 'mcq',
+        q: 'To completely map a network path and discover the interfaces of all routers between two hosts, use:',
+        options: [
+          { key: 'A', text: 'ping' },
+          { key: 'B', text: 'netstat' },
+          { key: 'C', text: 'traceroute (tracert)' },
+          { key: 'D', text: 'arp -a' },
+        ],
+        ans: 'C',
+        exp: 'أداة traceroute / tracert تعرض مسار الحزمة وعناوين كل الراوترات (Hops) على الطريق.',
+        expEn: 'traceroute (tracert) maps the hop-by-hop path and router interfaces between two hosts.'
+      },
+
+      // ==================== SHEET 1: Lectures 1 & 2 (T/F 21-32) ====================
+      {
+        id: 's1-q21', sheet: 1, num: 21, type: 'tf',
+        q: 'Rogue wireless hotspots are often set up in public areas to look like valid open Wi-Fi networks.',
+        ans: 'TRUE',
+        exp: 'صحيح، تُنشأ نقاط الاتصال الوهمية (Evil Twin) في الأماكن العامة لتبدو كشبكات حقيقية.',
+        expEn: 'True. Evil Twin hotspots are often placed in public venues to mimic legitimate open Wi-Fi.'
+      },
+      {
+        id: 's1-q22', sheet: 1, num: 22, type: 'tf',
+        q: 'State-sponsored cyber warfare groups never target municipal infrastructure like water grids.',
+        ans: 'FALSE',
+        exp: 'خطأ، الجماعات المدعومة من الدول تستهدف البنية التحتية الحيوية مثل شبكات المياه والكهرباء.',
+        expEn: 'False. State-sponsored threat actors can and do target critical municipal infrastructure like water and power grids.'
+      },
+      {
+        id: 's1-q23', sheet: 1, num: 23, type: 'tf',
+        q: 'Stolen PII lists are frequently bartered and sold on the dark web to create fraudulent accounts.',
+        ans: 'TRUE',
+        exp: 'صحيح، تُباع قوائم PII المسروقة على الويب المظلم لإنشاء حسابات مالية مزيفة.',
+        expEn: 'True. Stolen PII is routinely traded on dark web markets to commit identity and financial fraud.'
+      },
+      {
+        id: 's1-q24', sheet: 1, num: 24, type: 'tf',
+        q: 'The Mean Time to Respond (MTTR) measures the average time it takes to initially spot an issue.',
+        ans: 'FALSE',
+        exp: 'خطأ، قياس وقت الاكتشاف الأولي هو MTTD، بينما MTTR يقيس متوسط وقت الاستجابة/الاستعادة.',
+        expEn: 'False. MTTD measures detection time, whereas MTTR measures response/recovery time.'
+      },
+      {
+        id: 's1-q25', sheet: 1, num: 25, type: 'tf',
+        q: 'Security tools should be configured as strictly as possible, regardless of business downtime.',
+        ans: 'FALSE',
+        exp: 'خطأ، يجب الموازنة بين الأمان وإتاحة العمل (Availability) دون تعطيل العمليات.',
+        expEn: 'False. Controls must balance security with availability instead of ignoring business downtime.'
+      },
+      {
+        id: 's1-q26', sheet: 1, num: 26, type: 'tf',
+        q: 'MS-DOS used a command-line interface rather than a modern graphical user interface (GUI).',
+        ans: 'TRUE',
+        exp: 'صحيح، كان MS-DOS يعتمد على واجهة سطر الأوامر (CLI).',
+        expEn: 'True. MS-DOS operated through a command-line interface (CLI) rather than a GUI.'
+      },
+      {
+        id: 's1-q27', sheet: 1, num: 27, type: 'tf',
+        q: 'An operating system vulnerability is a design flaw that can be exploited by threat actors.',
+        ans: 'TRUE',
+        exp: 'صحيح، الثغرة هي خلل في التصميم يمكن استغلاله.',
+        expEn: 'True. A vulnerability is a weakness or design flaw that attackers can exploit.'
+      },
+      {
+        id: 's1-q28', sheet: 1, num: 28, type: 'tf',
+        q: "If Windows Defender real-time protection is disabled, the system's baseline risk exposure drops.",
+        ans: 'FALSE',
+        exp: 'خطأ، تعطيل الحماية الفورية يزيد من خطر الإصابة ولا يقلله.',
+        expEn: 'False. Disabling real-time protection increases exposure and risk rather than lowering it.'
+      },
+      {
+        id: 's1-q29', sheet: 1, num: 29, type: 'tf',
+        q: 'Granting the "Everyone" group full control over a shared folder is a secure access practice.',
+        ans: 'FALSE',
+        exp: 'خطأ، منح صلاحيات كاملة للجميع ممارسة غير آمنة.',
+        expEn: 'False. Granting Everyone full control violates least privilege and creates a security risk.'
+      },
+      {
+        id: 's1-q30', sheet: 1, num: 30, type: 'tf',
+        q: 'Running multiple real-time antimalware security programs at once increases performance.',
+        ans: 'FALSE',
+        exp: 'خطأ، يسبب ذلك تعارضاً واستهلاكاً للموارد ويقلل الأداء.',
+        expEn: 'False. Running multiple real-time antimalware engines causes conflicts, overhead, and degraded performance.'
+      },
+      {
+        id: 's1-q31', sheet: 1, num: 31, type: 'tf',
+        q: "Pinging the loopback address (127.0.0.1) tests the device's physical network cable line.",
+        ans: 'FALSE',
+        exp: 'خطأ، اختبار 127.0.0.1 يفحص مكدس TCP/IP داخل الجهاز نفسه وليس الكابل الفيزيائي.',
+        expEn: 'False. Pinging 127.0.0.1 tests the local TCP/IP stack, not the physical cable or NIC link.'
+      },
+      {
+        id: 's1-q32', sheet: 1, num: 32, type: 'tf',
+        q: 'An ARP request is a broadcast frame that is processed by every active device on the local network.',
+        ans: 'TRUE',
+        exp: 'صحيح، طلب ARP يُرسل كبث عام (Broadcast) لكل الأجهزة على الشبكة المحلية.',
+        expEn: 'True. ARP requests are sent as Layer 2 broadcasts to all active hosts on the local subnet.'
+      },
+
+      // ==================== SHEET 2: Lectures 3 & 4 (MCQ 1-20) ====================
+      {
+        id: 's2-q1', sheet: 2, num: 1, type: 'mcq',
+        q: 'Which document style maps out the exact physical location of intermediary infrastructure assets and explicit cable installation pathways?',
+        options: [
+          { key: 'A', text: 'Logical topology diagram' },
+          { key: 'B', text: 'Hierarchical zone mapping' },
+          { key: 'C', text: 'Physical topology diagram' },
+          { key: 'D', text: 'Collapsed core schematic' },
+        ],
+        ans: 'C',
+        exp: 'المخطط الفيزيائي (Physical topology diagram) يوضح أماكن الأجهزة وتمديدات الكابلات الفعلية.',
+        expEn: 'A physical topology diagram shows exact hardware locations, racks, and physical cable routing.'
+      },
+      {
+        id: 's2-q2', sheet: 2, num: 2, type: 'mcq',
+        q: 'A network infrastructure that is administered by multiple distinct telecommunication service providers over a broad geographic area is classified as a:',
+        options: [
+          { key: 'A', text: 'Local Area Network (LAN)' },
+          { key: 'B', text: 'Wide Area Network (WAN)' },
+          { key: 'C', text: 'Small Office Home Office Network (SOHO)' },
+          { key: 'D', text: 'Campus Access Network' },
+        ],
+        ans: 'B',
+        exp: 'الشبكة الواسعة (WAN) تغطي مساحة جغرافية كبيرة ويديرها عدة مزودي خدمة.',
+        expEn: 'A Wide Area Network (WAN) spans broad geographic areas and connects via multiple service providers.'
+      },
+      {
+        id: 's2-q3', sheet: 2, num: 3, type: 'mcq',
+        q: 'In the hierarchical three-layer network design model, which tier is responsible for aggregating access lines and providing direct connectivity to primary services?',
+        options: [
+          { key: 'A', text: 'Core Layer' },
+          { key: 'B', text: 'Distribution Layer' },
+          { key: 'C', text: 'Access Layer' },
+          { key: 'D', text: 'Collapsed Layer' },
+        ],
+        ans: 'B',
+        exp: 'طبقة التوزيع (Distribution Layer) تجمّع طبقات الوصول وتوصل للخدمات الأساسية.',
+        expEn: 'The Distribution layer aggregates access switches and enforces routing, policy, and service boundaries.'
+      },
+      {
+        id: 's2-q4', sheet: 2, num: 4, type: 'mcq',
+        q: 'When implementing a cost-effective "collapsed core" architectural model in a mid-sized enterprise, which two structural zones are combined into a single layer?',
+        options: [
+          { key: 'A', text: 'Access and Distribution' },
+          { key: 'B', text: 'Public and Demilitarized Zone (DMZ)' },
+          { key: 'C', text: 'Distribution and Core' },
+          { key: 'D', text: 'Private and Inside' },
+        ],
+        ans: 'C',
+        exp: 'نموذج Collapsed Core يدمج طبقتي Distribution وCore معاً لتقليل التكلفة.',
+        expEn: 'A collapsed core merges the Distribution and Core layers into one tier to reduce cost and complexity.'
+      },
+      {
+        id: 's2-q5', sheet: 2, num: 5, type: 'mcq',
+        q: "A security engineer installs a firewall configuration where one interface links to the public net, a second links to the private net, and a third isolated interface hosts the company's external web servers. This design pattern is a:",
+        options: [
+          { key: 'A', text: 'Public and Private Boundary' },
+          { key: 'B', text: 'Zone-based Policy Firewall (ZPF)' },
+          { key: 'C', text: 'Transparent Pair-Bridged Interface' },
+          { key: 'D', text: 'Demilitarized Zone (DMZ)' },
+        ],
+        ans: 'D',
+        exp: 'المنطقة منزوعة السلاح (DMZ) تعزل الخوادم العامة عن الشبكة الداخلية الخاصة.',
+        expEn: 'A DMZ isolates public-facing servers on a separate interface from both the internet and internal LAN.'
+      },
+      {
+        id: 's2-q6', sheet: 2, num: 6, type: 'mcq',
+        q: 'Which type of firewall operates by performing a simple policy table lookup based strictly on Layer 3 and Layer 4 header criteria without maintaining tracking connection state?',
+        options: [
+          { key: 'A', text: 'Stateful Packet Filtering Firewall' },
+          { key: 'B', text: 'Application Gateway (Proxy) Firewall' },
+          { key: 'C', text: 'Next-Generation Firewall (NGFW)' },
+          { key: 'D', text: 'Packet Filtering (Stateless) Firewall' },
+        ],
+        ans: 'D',
+        exp: 'جدار الحماية Stateless Packet Filtering يفحص Layer 3/4 فقط دون تتبع حالة الاتصال.',
+        expEn: 'Stateless packet filtering evaluates Layer 3/4 headers against rules without tracking connection state.'
+      },
+      {
+        id: 's2-q7', sheet: 2, num: 7, type: 'mcq',
+        q: 'Which technology is capable of deep software-driven data filtering up through Layer 7 of the OSI reference framework?',
+        options: [
+          { key: 'A', text: 'Packet Filtering Router' },
+          { key: 'B', text: 'Application Gateway (Proxy) Firewall' },
+          { key: 'C', text: 'Transparent L2 Bridge Filter' },
+          { key: 'D', text: 'Stateless Policy List' },
+        ],
+        ans: 'B',
+        exp: 'Application Gateway (Proxy) Firewall يفحص البيانات حتى الطبقة السابعة (Layer 7).',
+        expEn: 'Application gateway (proxy) firewalls inspect traffic deeply up to Layer 7 of the OSI model.'
+      },
+      {
+        id: 's2-q8', sheet: 2, num: 8, type: 'mcq',
+        q: 'Next-Generation Firewalls (NGFW) expand past conventional stateful options by integrating which distinct architectural component?',
+        options: [
+          { key: 'A', text: 'Stateless ACL matrices' },
+          { key: 'B', text: 'Integrated intrusion prevention and application awareness' },
+          { key: 'C', text: 'Hardened MS-DOS command interfaces' },
+          { key: 'D', text: 'Manual Stratum time synchronization' },
+        ],
+        ans: 'B',
+        exp: 'يتميز NGFW بمنع التسلل المدمج والوعي بالتطبيقات والتحكم فيها.',
+        expEn: 'NGFWs combine stateful inspection with integrated IPS and application-level awareness.'
+      },
+      {
+        id: 's2-q9', sheet: 2, num: 9, type: 'mcq',
+        q: 'What is a primary operational disadvantage of an Intrusion Prevention System (IPS) compared to an Intrusion Detection System (IDS)?',
+        options: [
+          { key: 'A', text: 'Inability to stop malicious trigger packets' },
+          { key: 'B', text: 'Vulnerability to simple evasion methodologies' },
+          { key: 'C', text: 'Sensor overloading and failure can directly degrade or drop network traffic' },
+          { key: 'D', text: 'Zero enforcement capabilities along entry and exit segments' },
+        ],
+        ans: 'C',
+        exp: 'لأن IPS يعمل في مسار البيانات، فإن تعطله أو زيادة حمله يؤثر مباشرة على حركة الشبكة.',
+        expEn: 'Because an IPS sits inline, overload or failure can introduce latency, degrade throughput, or drop traffic.'
+      },
+      {
+        id: 's2-q10', sheet: 2, num: 10, type: 'mcq',
+        q: 'According to the enterprise course slides, the industry term "Appliance" explicitly designates that a specialized solution is implemented as:',
+        options: [
+          { key: 'A', text: 'Pure physical hardware infrastructure' },
+          { key: 'B', text: 'Software (S/w) rather than hardware' },
+          { key: 'C', text: 'Open-source Linux binary debugging kernels' },
+          { key: 'D', text: 'Hard-wired core switching circuits' },
+        ],
+        ans: 'B',
+        exp: 'وفقاً لملاحظة الشرائح في المحاضرة 3، كلمة Appliance هنا تشير إلى Software (S/w) وليس Hardware.',
+        expEn: 'Per the Lecture 3 slide note, "Appliance" in this context denotes software (S/w) rather than hardware.'
+      },
+      {
+        id: 's2-q11', sheet: 2, num: 11, type: 'mcq',
+        q: 'Which specialized security asset relies on automated worldwide database updates from Cisco Talos to defend enterprise mail services against spam and advanced malware?',
+        options: [
+          { key: 'A', text: 'Web Security Appliance (WSA)' },
+          { key: 'B', text: 'Advanced Malware Protection (AMP)' },
+          { key: 'C', text: 'Email Security Appliance (ESA)' },
+          { key: 'D', text: 'Terminal Access Controller (TACACS+)' },
+        ],
+        ans: 'C',
+        exp: 'جهاز/برنامج ESA يحمي البريد الإلكتروني بتحديثات Cisco Talos الفورية.',
+        expEn: 'Email Security Appliances (ESA) use Cisco Talos threat intelligence to block spam and malware.'
+      },
+      {
+        id: 's2-q12', sheet: 2, num: 12, type: 'mcq',
+        q: 'An Access Control List (ACL) that evaluates and blocks traffic based only on the source IPv4 address criteria is classified as a:',
+        options: [
+          { key: 'A', text: 'Extended ACL' },
+          { key: 'B', text: 'Name-Based Application Protocol ACL' },
+          { key: 'C', text: 'Standard ACL' },
+          { key: 'D', text: 'Zone-Based Payload Filter' },
+        ],
+        ans: 'C',
+        exp: 'قائمة Standard ACL تفلتر الحزم بناءً على عنوان IP المصدر فقط.',
+        expEn: 'Standard ACLs filter IPv4 traffic strictly by source IP address.'
+      },
+      {
+        id: 's2-q13', sheet: 2, num: 13, type: 'mcq',
+        q: 'Which Cisco IOS feature captures packet statistics from individual application streams and pushes the telemetry data out to an external server?',
+        options: [
+          { key: 'A', text: 'SNMP Trap Manager' },
+          { key: 'B', text: 'NetFlow and NetFlow Collector' },
+          { key: 'C', text: 'Port Mirroring Traffic Sniffer' },
+          { key: 'D', text: 'Syslog Routing Engine' },
+        ],
+        ans: 'B',
+        exp: 'NetFlow يجمع إحصائيات تدفق الحزم ويرسلها إلى خادم NetFlow Collector.',
+        expEn: 'NetFlow exports flow telemetry from network devices to an external NetFlow Collector.'
+      },
+      {
+        id: 's2-q14', sheet: 2, num: 14, type: 'mcq',
+        q: 'In the Network Time Protocol (NTP) hierarchy matrix, what label describes an authoritative time source such as an atomic clock or GPS receiver?',
+        options: [
+          { key: 'A', text: 'Stratum 0' },
+          { key: 'B', text: 'Stratum 1' },
+          { key: 'C', text: 'Stratum 2' },
+          { key: 'D', text: 'Root Master' },
+        ],
+        ans: 'A',
+        exp: 'Stratum 0 هو مصدر الوقت المرجعي الأصلي (Authoritative time source).',
+        expEn: 'Stratum 0 represents authoritative reference clocks (such as atomic or GPS clocks) feeding NTP.'
+      },
+      {
+        id: 's2-q15', sheet: 2, num: 15, type: 'mcq',
+        q: 'Under the AAA security framework, checking whether an individual is permitted to access a specific host using SSH only falls under which service function?',
+        options: [
+          { key: 'A', text: 'Authentication' },
+          { key: 'B', text: 'Authorization' },
+          { key: 'C', text: 'Accounting' },
+          { key: 'D', text: 'Auditing' },
+        ],
+        ans: 'B',
+        exp: 'التفويض (Authorization) يحدد الموارد والعمليات المسموح بها للمستخدم بعد التحقق من هويته.',
+        expEn: 'Authorization determines what resources and actions an authenticated user is allowed to perform.'
+      },
+      {
+        id: 's2-q16', sheet: 2, num: 16, type: 'mcq',
+        q: 'Comparing AAA communication protocols, the TACACS+ standard is unique because it encrypts:',
+        options: [
+          { key: 'A', text: 'Only the user password payload' },
+          { key: 'B', text: 'The entire packet body' },
+          { key: 'C', text: 'Only the UDP transport header lines' },
+          { key: 'D', text: 'The bidirectional routing table indices' },
+        ],
+        ans: 'B',
+        exp: 'بروتوكول TACACS+ يشفر الحزمة بالكامل (Entire packet encrypted).',
+        expEn: 'TACACS+ encrypts the entire packet payload, unlike RADIUS which only encrypts the password.'
+      },
+      {
+        id: 's2-q17', sheet: 2, num: 17, type: 'mcq',
+        q: 'If a security professional accepts a calculated business vulnerability because the resource cost of implementing an active countermeasure outweighs the expense of potential loss, this strategy is:',
+        options: [
+          { key: 'A', text: 'Risk Avoidance' },
+          { key: 'B', text: 'Risk Reduction' },
+          { key: 'C', text: 'Risk Acceptance' },
+          { key: 'D', text: 'Risk Transfer' },
+        ],
+        ans: 'C',
+        exp: 'قبول المخاطر (Risk Acceptance) يتم عندما تكون تكلفة الحماية أكبر من تكلفة الخسارة.',
+        expEn: 'Risk acceptance is chosen when mitigation costs outweigh the expected impact of the risk.'
+      },
+      {
+        id: 's2-q18', sheet: 2, num: 18, type: 'mcq',
+        q: 'What category of hacker describes an individual who breaks computer security rules but does so without malicious intent or personal desire for monetary gain?',
+        options: [
+          { key: 'A', text: 'Black Hat Hacker' },
+          { key: 'B', text: 'Gray Hat Hacker' },
+          { key: 'C', text: 'White Hat Hacker' },
+          { key: 'D', text: 'Script Kiddie' },
+        ],
+        ans: 'B',
+        exp: 'قراصنة القبعات الرمادية (Gray Hat) يرتكبون مخالفات بدون نية خبيثة أو دافع ربحي شخصي.',
+        expEn: 'Gray hat hackers break rules without malicious intent or personal financial gain, often disclosing flaws.'
+      },
+      {
+        id: 's2-q19', sheet: 2, num: 19, type: 'mcq',
+        q: 'Early computer exploitation methods from the 1960s that manipulated systems by mimicking signaling audio whistling tones over line switches were called:',
+        options: [
+          { key: 'A', text: 'War Dialing' },
+          { key: 'B', text: 'Phone Freaking' },
+          { key: 'C', text: 'Packet Crafting' },
+          { key: 'D', text: 'Fuzzing' },
+        ],
+        ans: 'B',
+        exp: 'Phone Freaking كان يعتمد على تقليد النغمات الصوتية للتلاعب بمقاسم الهاتف.',
+        expEn: 'Phone phreaking manipulated early telecom switches by mimicking signaling audio tones.'
+      },
+      {
+        id: 's2-q20', sheet: 2, num: 20, type: 'mcq',
+        q: 'The historical trend matrix of malicious attack utilities from 1985 through 2015 highlights that as attack tools grow more sophisticated and highly automated:',
+        options: [
+          { key: 'A', text: 'The technical knowledge required by the attacker decreases' },
+          { key: 'B', text: 'The technical knowledge required by the attacker increases' },
+          { key: 'C', text: 'Firewalls become completely obsolete' },
+          { key: 'D', text: 'Linux platforms stop supporting command scripts' },
+        ],
+        ans: 'A',
+        exp: 'كلما أصبحت أدوات الهجوم أكثر تطوراً وأتمتة، قلّت المعرفة التقنية المطلوبة لاستخدامها.',
+        expEn: 'As attack tools become more automated and sophisticated, less technical skill is required to use them.'
+      },
+
+      // ==================== SHEET 2: Lectures 3 & 4 (T/F 21-32) ====================
+      {
+        id: 's2-q21', sheet: 2, num: 21, type: 'tf',
+        q: 'Logical topology diagrams focus on mapping physical room numbers, rack positions, and hardware cable installations.',
+        ans: 'FALSE',
+        exp: 'خطأ، هذا دور المخططات الفيزيائية (Physical) وليست المنطقية (Logical).',
+        expEn: 'False. Physical diagrams map rooms, racks, and cables; logical diagrams map subnets, flows, and addressing.'
+      },
+      {
+        id: 's2-q22', sheet: 2, num: 22, type: 'tf',
+        q: 'Wide Area Networks (WANs) generally supply higher internal data transmission speeds to endpoints than local area local campus networks.',
+        ans: 'FALSE',
+        exp: 'خطأ، شبكات LAN توفر سرعات أعلى للأجهزة الداخلية مقارنة بوصلات WAN.',
+        expEn: 'False. LANs generally deliver higher internal bandwidth than WAN links.'
+      },
+      {
+        id: 's2-q23', sheet: 2, num: 23, type: 'tf',
+        q: 'Zone-based Policy Firewalls (ZPFs) allow administrators to group multiple distinct interfaces with similar security priorities into zones.',
+        ans: 'TRUE',
+        exp: 'صحيح، ZPF تجمع الواجهات ذات الوظائف أو الخصائص المتشابهة في مناطق (Zones).',
+        expEn: 'True. Zone-based policy firewalls group interfaces with similar security roles into zones.'
+      },
+      {
+        id: 's2-q24', sheet: 2, num: 24, type: 'tf',
+        q: 'An implicit disadvantage of running a standalone firewall solution is that a software misconfiguration can turn it into a single point of failure.',
+        ans: 'TRUE',
+        exp: 'صحيح، أي خطأ في إعدادات الجدار الناري قد يجعله نقطة فشل واحدة.',
+        expEn: 'True. A standalone firewall can become a single point of failure if misconfigured or down.'
+      },
+      {
+        id: 's2-q25', sheet: 2, num: 25, type: 'tf',
+        q: 'Stateful firewalls track active session details inside a live state table to filter traffic dynamically across layers.',
+        ans: 'TRUE',
+        exp: 'صحيح، تستخدم جدول حالة (State table) لتتبع الاتصالات.',
+        expEn: 'True. Stateful firewalls maintain a state table to track active sessions dynamically.'
+      },
+      {
+        id: 's2-q26', sheet: 2, num: 26, type: 'tf',
+        q: 'Host-based Intrusion Prevention Systems (HIPS) analyze encrypted messages before the host operating system performs decryption.',
+        ans: 'FALSE',
+        exp: 'خطأ، HIPS يحمي الجهاز ويفحص الرسائل بعد فك التشفير.',
+        expEn: 'False. Host-based IPS inspects traffic on the endpoint after decryption, not before.'
+      },
+      {
+        id: 's2-q27', sheet: 2, num: 27, type: 'tf',
+        q: 'Extended ACLs have the structural ability to filter traffic using protocol type, source and destination IP addresses, and TCP/UDP port values.',
+        ans: 'TRUE',
+        exp: 'صحيح، Extended ACL تفلتر بناءً على البروتوكول وIP المصدر والوجهة والمنافذ.',
+        expEn: 'True. Extended ACLs match protocol, source/destination IP, and TCP/UDP ports.'
+      },
+      {
+        id: 's2-q28', sheet: 2, num: 28, type: 'tf',
+        q: 'RADIUS uses TCP as its main transport framework, whereas TACACS+ relies entirely on UDP.',
+        ans: 'FALSE',
+        exp: 'خطأ، العكس صحيح: TACACS+ يستخدم TCP وRADIUS يستخدم UDP.',
+        expEn: 'False. TACACS+ uses TCP, whereas RADIUS primarily uses UDP.'
+      },
+      {
+        id: 's2-q29', sheet: 2, num: 29, type: 'tf',
+        q: 'An attack surface represents the complete sum of all accessible system design vulnerabilities available to a threat actor.',
+        ans: 'TRUE',
+        exp: 'صحيح، سطح الهجوم هو مجموع كل الثغرات القابلة للوصول والاستغلال.',
+        expEn: 'True. The attack surface is the sum of all paths and flaws an attacker can target.'
+      },
+      {
+        id: 's2-q30', sheet: 2, num: 30, type: 'tf',
+        q: 'Local exploits require a threat actor to execute operations over an external public network connection without any pre-existing user access.',
+        ans: 'FALSE',
+        exp: 'خطأ، هذا تعريف الاستغلال عن بُعد (Remote exploit)؛ المحلي يتطلب صلاحية أو وصولاً داخلياً.',
+        expEn: 'False. Remote exploits work over a network; local exploits require existing access or local execution.'
+      },
+      {
+        id: 's2-q31', sheet: 2, num: 31, type: 'tf',
+        q: 'Vulnerability brokers are Black Hat cybercriminals who hold enterprise trade secrets hostage for corporate financial gain.',
+        ans: 'FALSE',
+        exp: 'خطأ، هم Gray Hat يبحثون عن الثغرات ويبلغون بها الشركات مقابل مكافآت.',
+        expEn: 'False. Vulnerability brokers buy/report flaws (often for bounties), not extort trade secrets as black hats.'
+      },
+      {
+        id: 's2-q32', sheet: 2, num: 32, type: 'tf',
+        q: 'Penetration testing and packet crafting tools are heavily UNIX or Linux-based, making a strong Linux environment background a requirement for professionals.',
+        ans: 'TRUE',
+        exp: 'صحيح، معظم أدوات اختبار الاختراق تعتمد على UNIX أو Linux.',
+        expEn: 'True. Most packet-crafting and pentesting tools are UNIX/Linux-centric.'
+      },
+
+      // ==================== SHEET 3: Lectures 5 & 6 (MCQ 1-16) ====================
+      {
+        id: 's3-q1', sheet: 3, num: 1, type: 'mcq',
+        q: 'Which of the following is NOT one of the three most common types of malware mentioned in Lecture 5?',
+        options: [
+          { key: 'A', text: 'Virus' },
+          { key: 'B', text: 'Worm' },
+          { key: 'C', text: 'Trojan horse' },
+          { key: 'D', text: 'Firewall' },
+        ],
+        ans: 'D',
+        exp: 'الثلاثة أنواع الأكثر شيوعاً للبرمجيات الخبيثة في المحاضرة 5 هم: Virus وWorm وTrojan horse، أما Firewall فهو أداة حماية.',
+        expEn: 'A firewall is a defensive control, not one of the three core malware classes (virus, worm, Trojan).'
+      },
+      {
+        id: 's3-q2', sheet: 3, num: 2, type: 'mcq',
+        q: 'How does a computer virus primarily spread from one system to another?',
+        options: [
+          { key: 'A', text: 'Independently over a network without a host program' },
+          { key: 'B', text: 'By inserting a copy of itself into another program that is subsequently run' },
+          { key: 'C', text: 'By creating fake pop-up advertisements to generate revenue' },
+          { key: 'D', text: 'By monitoring keystrokes on web forms' },
+        ],
+        ans: 'B',
+        exp: 'ينتشر الفيروس عبر إدراج نسخة من نفسه داخل برنامج مضيف آخر، وعند تشغيل هذا البرنامج ينتقل الفيروس.',
+        expEn: 'Viruses attach to a host program and spread when that infected program is executed.'
+      },
+      {
+        id: 's3-q3', sheet: 3, num: 3, type: 'mcq',
+        q: 'Which type of Trojan horse is specifically designed to stop antivirus programs or firewalls from functioning?',
+        options: [
+          { key: 'A', text: 'Proxy Trojan' },
+          { key: 'B', text: 'Security software disabler' },
+          { key: 'C', text: 'Data-sending Trojan' },
+          { key: 'D', text: 'FTP Trojan' },
+        ],
+        ans: 'B',
+        exp: 'نوع Security software disabler مصمم خصيصاً لإيقاف برامج مكافحة الفيروسات أو جدران الحماية.',
+        expEn: 'Security software disabler Trojans specifically terminate or disable AV and firewall protections.'
+      },
+      {
+        id: 's3-q4', sheet: 3, num: 4, type: 'mcq',
+        q: 'What is the key operational difference between a computer worm and a virus?',
+        options: [
+          { key: 'A', text: 'Worms require user interaction via email attachments to execute' },
+          { key: 'B', text: 'Worms can run and replicate independently without needing a host program' },
+          { key: 'C', text: 'Worms only affect USB memory drives' },
+          { key: 'D', text: 'Worms cannot cause Denial of Service (DoS) attacks' },
+        ],
+        ans: 'B',
+        exp: 'الديدان (Worms) تعمل وتتكاثر ذاتياً عبر الشبكة دون الحاجة إلى برنامج مضيف، بخلاف الفيروسات.',
+        expEn: 'Worms self-replicate across networks independently without needing a host program to execute.'
+      },
+      {
+        id: 's3-q5', sheet: 3, num: 5, type: 'mcq',
+        q: 'In 2001, the SQL Slammer worm doubled the number of infected servers every:',
+        options: [
+          { key: 'A', text: '8.5 seconds' },
+          { key: 'B', text: '19 hours' },
+          { key: 'C', text: '30 minutes' },
+          { key: 'D', text: '6 months' },
+        ],
+        ans: 'A',
+        exp: 'دودة SQL Slammer كانت تضاعف عدد الخوادم المصابة كل 8.5 ثانية.',
+        expEn: 'SQL Slammer roughly doubled its infected host count every 8.5 seconds.'
+      },
+      {
+        id: 's3-q6', sheet: 3, num: 6, type: 'mcq',
+        q: 'Which of the following is NOT one of the three core components of a worm attack?',
+        options: [
+          { key: 'A', text: 'Enabling vulnerability' },
+          { key: 'B', text: 'Propagation mechanism' },
+          { key: 'C', text: 'Payload' },
+          { key: 'D', text: 'Dumpster diving' },
+        ],
+        ans: 'D',
+        exp: 'المكونات الثلاثة الأساسية للدودة هي: Enabling vulnerability وPropagation mechanism وPayload.',
+        expEn: 'Dumpster diving is physical reconnaissance, not one of the three worm components (vulnerability, propagation, payload).'
+      },
+      {
+        id: 's3-q7', sheet: 3, num: 7, type: 'mcq',
+        q: 'Which type of malware uses social engineering to shock or induce anxiety by creating the perception of a bogus threat?',
+        options: [
+          { key: 'A', text: 'Adware' },
+          { key: 'B', text: 'Rootkit' },
+          { key: 'C', text: 'Scareware' },
+          { key: 'D', text: 'Spyware' },
+        ],
+        ans: 'C',
+        exp: 'برامج التخويف (Scareware) تستخدم الهندسة الاجتماعية لإثارة القلق والصدمة بوجود تهديد وهمي.',
+        expEn: 'Scareware uses social engineering and fake alerts to pressure users into taking unsafe actions.'
+      },
+      {
+        id: 's3-q8', sheet: 3, num: 8, type: 'mcq',
+        q: 'Which reconnaissance technique involves querying identified open ports to determine the specific type and version of the OS and applications running on a host?',
+        options: [
+          { key: 'A', text: 'Initiating a ping sweep' },
+          { key: 'B', text: 'Performing an initial WHOIS query' },
+          { key: 'C', text: 'Running vulnerability scanners (e.g., Nessus, OpenVAS)' },
+          { key: 'D', text: 'Tailgating' },
+        ],
+        ans: 'C',
+        exp: 'فاحصات الثغرات (Vulnerability scanners) مثل Nessus وOpenVAS تُستخدم لمعرفة نوع وإصدار النظام والتطبيقات على المنافذ المفتوحة.',
+        expEn: 'Vulnerability scanners probe open ports and services to identify OS and application versions.'
+      },
+      {
+        id: 's3-q9', sheet: 3, num: 9, type: 'mcq',
+        q: 'What social engineering attack occurs when a threat actor leaves a malware-infected USB flash drive in a public place hoping a victim plugs it into their laptop?',
+        options: [
+          { key: 'A', text: 'Pretexting' },
+          { key: 'B', text: 'Baiting' },
+          { key: 'C', text: 'Tailgating' },
+          { key: 'D', text: 'Shoulder surfing' },
+        ],
+        ans: 'B',
+        exp: 'هجوم الاصطياد (Baiting) يعتمد على ترك فلاشة USB مصابة في مكان عام لإغراء الضحية بتوصيلها.',
+        expEn: 'Baiting lures victims—often with infected USB drives—to trigger malware execution.'
+      },
+      {
+        id: 's3-q10', sheet: 3, num: 10, type: 'mcq',
+        q: 'In a Distributed Denial of Service (DDoS) attack, what is the master command-and-control (C2) server that controls groups of zombies called?',
+        options: [
+          { key: 'A', text: 'Bot' },
+          { key: 'B', text: 'Handler' },
+          { key: 'C', text: 'Rootkit' },
+          { key: 'D', text: 'Network TAP' },
+        ],
+        ans: 'B',
+        exp: 'خادم التحكم والقيادة الرئيسي الذي يدير مجموعات الـ Zombies في هجمات DDoS يُسمى Handler.',
+        expEn: 'In DDoS architectures, a handler is the C2 master that coordinates zombie/bot nodes.'
+      },
+      {
+        id: 's3-q11', sheet: 3, num: 11, type: 'mcq',
+        q: 'Which buffer overflow attack involves sending an IP echo request packet larger than the maximum allowed packet size to crash the receiving host?',
+        options: [
+          { key: 'A', text: 'Ping of death' },
+          { key: 'B', text: 'Traffic substitution' },
+          { key: 'C', text: 'Port redirection' },
+          { key: 'D', text: 'SQL Slammer' },
+        ],
+        ans: 'A',
+        exp: 'هجوم Ping of death يرسل حزمة echo request أكبر من الحجم الأقصى المسموح به فيتسبب في تعطل الجهاز المستلم.',
+        expEn: 'Ping of death sends oversized ICMP echo packets to trigger buffer/memory crashes.'
+      },
+      {
+        id: 's3-q12', sheet: 3, num: 12, type: 'mcq',
+        q: 'Which evasion technique splits a malicious payload into smaller packets to bypass network security detection before reassembling on the target?',
+        options: [
+          { key: 'A', text: 'Resource exhaustion' },
+          { key: 'B', text: 'Traffic fragmentation' },
+          { key: 'C', text: 'Pivoting' },
+          { key: 'D', text: 'Protocol-level misinterpretation' },
+        ],
+        ans: 'B',
+        exp: 'تجزئة حركة المرور (Traffic fragmentation) تقسّم الحمولة الضارة لحزم أصغر لتجاوز أنظمة الكشف ثم تعيد تجميعها عند الهدف.',
+        expEn: 'Traffic fragmentation splits payloads into smaller packets to evade inspection before reassembly.'
+      },
+      {
+        id: 's3-q13', sheet: 3, num: 13, type: 'mcq',
+        q: 'When a threat actor encodes a payload in Unicode instead of ASCII to trick an IPS into missing the malicious content, which evasion method is being used?',
+        options: [
+          { key: 'A', text: 'Traffic substitution' },
+          { key: 'B', text: 'Traffic insertion' },
+          { key: 'C', text: 'Proxies' },
+          { key: 'D', text: 'Resource exhaustion' },
+        ],
+        ans: 'A',
+        exp: 'أسلوب Traffic substitution يقوم بترميز البيانات بتنسيق مختلف (مثل Unicode بدلاً من ASCII) لخداع نظام IPS.',
+        expEn: 'Traffic substitution encodes data differently (e.g., Unicode instead of ASCII) to bypass signatures.'
+      },
+      {
+        id: 's3-q14', sheet: 3, num: 14, type: 'mcq',
+        q: 'Which statement accurately describes a Network TAP (Test Access Point)?',
+        options: [
+          { key: 'A', text: 'It actively blocks malicious traffic based on firewall rules' },
+          { key: 'B', text: 'It is a passive, fail-safe splitting device that forwards TX and RX traffic streams to a monitoring device without affecting network flow' },
+          { key: 'C', text: 'It requires configuring switch ports as source and destination SPAN ports' },
+          { key: 'D', text: 'It is a command-line utility for reading PCAP files' },
+        ],
+        ans: 'B',
+        exp: 'جهاز Network TAP هو مقسم سلبي وآمن عند الفشل (fail-safe) يرسل تدفقي TX وRX لجهاز المراقبة دون التأثير على الشبكة.',
+        expEn: 'A Network TAP is a passive, fail-safe tap that copies TX/RX traffic to monitoring tools without disrupting flow.'
+      },
+      {
+        id: 's3-q15', sheet: 3, num: 15, type: 'mcq',
+        q: 'Which Cisco IOS technology provides 24x7 statistics on IP flows passing through a router or multilayer switch and pushes them to a collector?',
+        options: [
+          { key: 'A', text: 'Wireshark' },
+          { key: 'B', text: 'NetFlow' },
+          { key: 'C', text: 'RSPAN' },
+          { key: 'D', text: 'Social Engineer Toolkit (SET)' },
+        ],
+        ans: 'B',
+        exp: 'تقنية NetFlow من سيسكو توفر إحصائيات 24×7 عن تدفقات IP المارة عبر الراوتر أو السويتش وترسلها لـ NetFlow Collector.',
+        expEn: 'NetFlow continuously captures IP flow records on routers/switches and sends them to a collector.'
+      },
+      {
+        id: 's3-q16', sheet: 3, num: 16, type: 'mcq',
+        q: 'Which SIEM function reduces the volume of event data by consolidating duplicate event records?',
+        options: [
+          { key: 'A', text: 'Forensic analysis' },
+          { key: 'B', text: 'Correlation' },
+          { key: 'C', text: 'Aggregation' },
+          { key: 'D', text: 'Orchestration' },
+        ],
+        ans: 'C',
+        exp: 'وظيفة التجميع (Aggregation) في SIEM تقلل حجم بيانات الأحداث عبر دمج السجلات المكررة.',
+        expEn: 'Aggregation in a SIEM reduces log volume by consolidating duplicate events.'
+      },
+
+      // ==================== SHEET 3: Lectures 5 & 6 (T/F 17-32) ====================
+      {
+        id: 's3-q17', sheet: 3, num: 17, type: 'tf',
+        q: 'Trojan horse malware appears to be legitimate software, but contains malicious code that exploits the privileges of the user who runs it.',
+        ans: 'TRUE',
+        exp: 'صحيح، حصان طروادة يظهر كبرنامج شرعي لكنه يحتوي على كود خبيث يستغل صلاحيات المستخدم.',
+        expEn: 'Trojans disguise themselves as legitimate software and inherit the launching user\'s privileges.'
+      },
+      {
+        id: 's3-q18', sheet: 3, num: 18, type: 'tf',
+        q: 'A keylogger Trojan horse slows or halts network activity by flooding the network with traffic.',
+        ans: 'FALSE',
+        exp: 'خطأ، الذي يبطّئ أو يوقف نشاط الشبكة هو DoS Trojan، أما الـ Keylogger فيسجل ضغطات لوحة المفاتيح لسرقة البيانات.',
+        expEn: 'False. Keyloggers capture keystrokes; DoS Trojans flood or disrupt network activity.'
+      },
+      {
+        id: 's3-q19', sheet: 3, num: 19, type: 'tf',
+        q: 'Once released onto the internet, worms automatically stop spreading after 19 days even if vulnerable systems remain unpatched.',
+        ans: 'FALSE',
+        exp: 'خطأ، الديدان لا تتوقف عن الانتشار تلقائياً، بل تستمر حتى يتم ترقيع (Patch) كل الأنظمة المعرضة للخطر.',
+        expEn: 'False. Worms do not automatically stop after 19 days and keep spreading until systems are patched.'
+      },
+      {
+        id: 's3-q20', sheet: 3, num: 20, type: 'tf',
+        q: 'Ransomware denies access to an infected computer system or its data, frequently by using an encryption algorithm to encrypt files.',
+        ans: 'TRUE',
+        exp: 'صحيح، برامج الفدية تمنع الوصول للنظام أو البيانات عبر تشفير الملفات غالباً.',
+        expEn: 'True. Ransomware blocks access to systems or data, commonly via file encryption.'
+      },
+      {
+        id: 's3-q21', sheet: 3, num: 21, type: 'tf',
+        q: 'Reconnaissance attacks typically occur after a threat actor has already executed an access attack or a DoS attack.',
+        ans: 'FALSE',
+        exp: 'خطأ، هجمات الاستطلاع (Reconnaissance) تسبق هجمات الوصول أو الـ DoS وتحدث قبلها.',
+        expEn: 'False. Reconnaissance precedes access and DoS attacks to gather target intelligence.'
+      },
+      {
+        id: 's3-q22', sheet: 3, num: 22, type: 'tf',
+        q: 'Nmap, SuperScan, and Angry IP Scanner are examples of port scanning tools used during reconnaissance.',
+        ans: 'TRUE',
+        exp: 'صحيح، هذه الأدوات تُستخدم لفحص المنافذ (Port scanning) أثناء مرحلة الاستطلاع.',
+        expEn: 'True. Nmap, SuperScan, and Angry IP Scanner are port/host scanning tools.'
+      },
+      {
+        id: 's3-q23', sheet: 3, num: 23, type: 'tf',
+        q: 'Spear phishing is an unsolicited mass-email campaign sent randomly to millions of users without targeting any specific individual or organization.',
+        ans: 'FALSE',
+        exp: 'خطأ، الـ Spear phishing هو تصيد احتيالي مستهدف لفرد أو مؤسسة معينة، وليس حملة عشوائية عامة.',
+        expEn: 'False. Spear phishing targets specific individuals or organizations, unlike mass spam.'
+      },
+      {
+        id: 's3-q24', sheet: 3, num: 24, type: 'tf',
+        q: 'Tailgating occurs when a threat actor quickly follows an authorized person into a secure physical location to gain unauthorized access.',
+        ans: 'TRUE',
+        exp: 'صحيح، التتبع (Tailgating) يحدث عندما يتبع المهاجم شخصاً مصرحاً له بسرعة للدخول لمنطقة آمنة.',
+        expEn: 'True. Tailgating is following an authorized person through a secure entry without separate credentials.'
+      },
+      {
+        id: 's3-q25', sheet: 3, num: 25, type: 'tf',
+        q: 'Personnel within an organization are often considered the weakest link in cybersecurity, making security awareness training essential.',
+        ans: 'TRUE',
+        exp: 'صحيح، العنصر البشري (الموظفون) غالباً ما يكون الحلقة الأضعف في الأمن السيبراني.',
+        expEn: 'True. People are frequently cited as the weakest link, making awareness training vital.'
+      },
+      {
+        id: 's3-q26', sheet: 3, num: 26, type: 'tf',
+        q: 'It is estimated that approximately one-third of all malicious attacks are the result of buffer overflows.',
+        ans: 'TRUE',
+        exp: 'صحيح، تشير التقديرات في المحاضرة 6 إلى أن ثلث الهجمات الضارة تقريباً ناتج عن Buffer overflows.',
+        expEn: 'True. Lecture 6 notes estimates that roughly one-third of attacks involve buffer overflows.'
+      },
+      {
+        id: 's3-q27', sheet: 3, num: 27, type: 'tf',
+        q: 'In the evasion method known as resource exhaustion, the threat actor encrypts malware files so they look like normal HTTPS traffic.',
+        ans: 'FALSE',
+        exp: 'خطأ، التشفير لإخفاء الملفات هو Encryption and tunneling، أما Resource exhaustion فهو إنهاك الجهاز ليبقى مشغولاً عن استخدام تقنيات الكشف.',
+        expEn: 'False. Encrypting traffic is encryption/tunneling; resource exhaustion overwhelms devices to bypass inspection.'
+      },
+      {
+        id: 's3-q28', sheet: 3, num: 28, type: 'tf',
+        q: "A rootkit integrates with the lowest levels of the operating system and provides sanitized output to hide the attacker's files, processes, and connections.",
+        ans: 'TRUE',
+        exp: 'صحيح، يتكامل الـ Rootkit مع أدنى مستويات نظام التشغيل ويعرض مخرجات منقحة لإخفاء آثار المهاجم.',
+        expEn: 'True. Rootkits hook low-level OS components to hide files, processes, and connections.'
+      },
+      {
+        id: 's3-q29', sheet: 3, num: 29, type: 'tf',
+        q: 'Egress traffic in SPAN terminology refers to network traffic that enters a switch.',
+        ans: 'FALSE',
+        exp: 'خطأ، Egress traffic هو الترافيك الذي يخرج من السويتش، أما الذي يدخل فيُسمى Ingress traffic.',
+        expEn: 'False. Egress is traffic leaving a switch port; ingress is traffic entering it.'
+      },
+      {
+        id: 's3-q30', sheet: 3, num: 30, type: 'tf',
+        q: 'Remote SPAN (RSPAN) allows network administrators to use VLANs to monitor traffic on remote switches.',
+        ans: 'TRUE',
+        exp: 'صحيح، تتيح تقنية RSPAN مراقبة حركة المرور على السويتشات البعيدة باستخدام الـ VLANs.',
+        expEn: 'True. RSPAN transports mirrored traffic across VLANs to monitor remote switches.'
+      },
+      {
+        id: 's3-q31', sheet: 3, num: 31, type: 'tf',
+        q: 'Frames captured by Wireshark are saved in a PCAP file format, which can also store traffic captured by tools like tcpdump.',
+        ans: 'TRUE',
+        exp: 'صحيح، تُحفظ الإطارات الملتقطة بصيغة PCAP ويمكن لـ Wireshark فتح ملفات أدوات أخرى مثل tcpdump.',
+        expEn: 'True. Wireshark saves captures in PCAP format and can read PCAP files from tools like tcpdump.'
+      },
+      {
+        id: 's3-q32', sheet: 3, num: 32, type: 'tf',
+        q: 'SOAR (Security Orchestration, Automation, and Response) replaces SIEM completely and eliminates the need for log correlation or reporting.',
+        ans: 'FALSE',
+        exp: 'خطأ، الـ SOAR يعزز (enhances) نظام SIEM بالأتمتة والاستجابة للحوادث ولا يستبدله بالكامل.',
+        expEn: 'False. SOAR complements and enhances SIEM with automation; it does not fully replace it.'
+      },
+
+      // ==================== SHEET 4: Lectures 7 & 8 (MCQ 1-20) ====================
+      {
+        id: 's4-q1', sheet: 4, num: 1, type: 'mcq',
+        q: 'What is the Protocol Data Unit (PDU) of the Network Layer (Layer 3) referred to as?',
+        options: [
+          { key: 'A', text: 'Segment' },
+          { key: 'B', text: 'Packet' },
+          { key: 'C', text: 'Frame' },
+          { key: 'D', text: 'Bit' },
+        ],
+        ans: 'B',
+        exp: 'وحدة البيانات (PDU) في طبقة الشبكة (Layer 3) تُسمى Packet.',
+        expEn: 'Layer 3 (Network layer) encapsulates data into a Packet.'
+      },
+      {
+        id: 's4-q2', sheet: 4, num: 2, type: 'mcq',
+        q: 'How many total fields are in an IPv4 packet header, and how many of them are required?',
+        options: [
+          { key: 'A', text: '14 total, 12 required' },
+          { key: 'B', text: '12 total, 10 required' },
+          { key: 'C', text: '14 total, 13 required' },
+          { key: 'D', text: '16 total, 14 required' },
+        ],
+        ans: 'C',
+        exp: 'تتكون ترويسة IPv4 من 14 حقلاً، منها 13 إلزامياً وحقل واحد اختياري هو Options.',
+        expEn: 'An IPv4 header has 14 fields total: 13 required fields plus the optional Options field.'
+      },
+      {
+        id: 's4-q3', sheet: 4, num: 3, type: 'mcq',
+        q: 'If an IPv4 header has a total length of 40 bytes, what decimal value is stored in the Internet Header Length (IHL) field?',
+        options: [
+          { key: 'A', text: '5' },
+          { key: 'B', text: '10' },
+          { key: 'C', text: '20' },
+          { key: 'D', text: '40' },
+        ],
+        ans: 'B',
+        exp: 'قيمة IHL تُحسب بالقسمة على 4، إذن 40 ÷ 4 = 10.',
+        expEn: 'IHL measures header length in 32-bit (4-byte) words, so 40 / 4 = 10.'
+      },
+      {
+        id: 's4-q4', sheet: 4, num: 4, type: 'mcq',
+        q: "Which IPv4 header field is decremented by one each time a packet is processed by a router to limit the packet's lifetime?",
+        options: [
+          { key: 'A', text: 'Fragment Offset' },
+          { key: 'B', text: 'Header Checksum' },
+          { key: 'C', text: 'Time-to-Live (TTL)' },
+          { key: 'D', text: 'Differentiated Services (DS)' },
+        ],
+        ans: 'C',
+        exp: 'حقل Time-to-Live (TTL) ينقص بمقدار 1 عند مرور الحزمة بكل راوتر لمنع دورانها للأبد.',
+        expEn: 'Each router decrements TTL by 1 so looping packets eventually expire.'
+      },
+      {
+        id: 's4-q5', sheet: 4, num: 5, type: 'mcq',
+        q: 'Which ICMP message type is exploited by threat actors to map an internal IP network?',
+        options: [
+          { key: 'A', text: 'ICMP unreachable' },
+          { key: 'B', text: 'ICMP mask reply' },
+          { key: 'C', text: 'ICMP redirects' },
+          { key: 'D', text: 'ICMP echo request' },
+        ],
+        ans: 'B',
+        exp: 'رسالة ICMP mask reply تُستغل لرسم خريطة شبكة الـ IP الداخلية.',
+        expEn: 'ICMP mask reply messages can be abused to discover internal subnet masks and topology.'
+      },
+      {
+        id: 's4-q6', sheet: 4, num: 6, type: 'mcq',
+        q: "In a Smurf attack, what role does 'Reflection' play?",
+        options: [
+          { key: 'A', text: 'The attacker sends spoofed ICMP echo requests to many hosts.' },
+          { key: 'B', text: 'Multiple hosts reply simultaneously to the spoofed IP address of the victim to overwhelm it.' },
+          { key: 'C', text: 'The switch overwrites its CAM table with a spoofed MAC address.' },
+          { key: 'D', text: 'A rogue DHCP server assigns an invalid default gateway.' },
+        ],
+        ans: 'B',
+        exp: 'الانعكاس (Reflection) يحدث عندما ترد عدة أجهزة معاً على عنوان IP المنتحل الخاص بالضحية لإغراقها.',
+        expEn: 'Reflection occurs when multiple hosts reply to a spoofed victim IP, amplifying the flood.'
+      },
+      {
+        id: 's4-q7', sheet: 4, num: 7, type: 'mcq',
+        q: 'Which type of IP address spoofing allows the threat actor to see traffic between the host and target to inspect replies and predict sequence numbers?',
+        options: [
+          { key: 'A', text: 'Blind spoofing' },
+          { key: 'B', text: 'MAC spoofing' },
+          { key: 'C', text: 'Non-blind spoofing' },
+          { key: 'D', text: 'DHCP spoofing' },
+        ],
+        ans: 'C',
+        exp: 'الانتحال غير الأعمى (Non-blind spoofing) يمكّن المهاجم من رؤية حركة المرور بين الطرفين وتوقع أرقام التسلسل.',
+        expEn: 'Non-blind spoofing lets the attacker observe traffic between peers to read replies and sequence numbers.'
+      },
+      {
+        id: 's4-q8', sheet: 4, num: 8, type: 'mcq',
+        q: 'Which TCP control flag instructs the receiver not to wait for more data to arrive and to deliver the data immediately to the application layer?',
+        options: [
+          { key: 'A', text: 'URG' },
+          { key: 'B', text: 'SYN' },
+          { key: 'C', text: 'PSH' },
+          { key: 'D', text: 'RST' },
+        ],
+        ans: 'C',
+        exp: 'علم PSH (Push) يأمر المستقبل بتسليم البيانات فوراً لطبقة التطبيقات دون انتظار المزيد.',
+        expEn: 'The PSH (Push) flag directs the receiver to pass buffered data to the application immediately.'
+      },
+      {
+        id: 's4-q9', sheet: 4, num: 9, type: 'mcq',
+        q: 'How does a TCP SYN Flood attack deny service to legitimate users?',
+        options: [
+          { key: 'A', text: 'By sending spoofed TCP RST packets to tear down active sessions.' },
+          { key: 'B', text: 'By exhausting target resources with numerous half-open TCP connections.' },
+          { key: 'C', text: 'By sweeping closed UDP ports to trigger ICMP port unreachable floods.' },
+          { key: 'D', text: 'By altering DNS TXT records to tunnel non-DNS traffic.' },
+        ],
+        ans: 'B',
+        exp: 'هجوم SYN Flood يستنزف موارد الخادم عبر إبقاء عدد كبير من الاتصالات نصف المفتوحة (half-open).',
+        expEn: 'SYN floods exhaust server backlog/resources with many half-open TCP connections.'
+      },
+      {
+        id: 's4-q10', sheet: 4, num: 10, type: 'mcq',
+        q: 'What is the size of a standard UDP segment header?',
+        options: [
+          { key: 'A', text: '8 bytes' },
+          { key: 'B', text: '16 bytes' },
+          { key: 'C', text: '20 bytes' },
+          { key: 'D', text: '32 bytes' },
+        ],
+        ans: 'A',
+        exp: 'حجم ترويسة UDP القياسية هو 8 bytes فقط.',
+        expEn: 'A standard UDP header is 8 bytes.'
+      },
+      {
+        id: 's4-q11', sheet: 4, num: 11, type: 'mcq',
+        q: 'Which of the following tools is specifically mentioned as being used in UDP flood attacks?',
+        options: [
+          { key: 'A', text: 'Ettercap' },
+          { key: 'B', text: 'Cain & Abel' },
+          { key: 'C', text: 'Low Orbit Ion Cannon' },
+          { key: 'D', text: 'Yersinia' },
+        ],
+        ans: 'C',
+        exp: 'أداة Low Orbit Ion Cannon (بالإضافة إلى UDP Unicorn) ذُكرت تحديداً لهجمات UDP Flood.',
+        expEn: 'Low Orbit Ion Cannon (LOIC) is cited among tools used to generate UDP/DoS floods.'
+      },
+      {
+        id: 's4-q12', sheet: 4, num: 12, type: 'mcq',
+        q: 'What is the primary goal of an attacker performing ARP cache poisoning on a local network segment?',
+        options: [
+          { key: 'A', text: 'To exhaust all available IP addresses on the DHCP server.' },
+          { key: 'B', text: "To associate the threat actor's MAC address with the IP address of the default gateway." },
+          { key: 'C', text: 'To randomly generate domain names for Command and Control (C&C) servers.' },
+          { key: 'D', text: 'To inject malicious SQL queries into a backend database.' },
+        ],
+        ans: 'B',
+        exp: 'الهدف الأساسي من تسميم جدول ARP هو ربط عنوان MAC الخاص بالمهاجم بـ IP البوابة الافتراضية (Default Gateway).',
+        expEn: 'ARP cache poisoning binds the attacker\'s MAC to the gateway IP to intercept LAN traffic.'
+      },
+      {
+        id: 's4-q13', sheet: 4, num: 13, type: 'mcq',
+        q: 'Which DNS stealth technique involves rapidly changing both the hostname-to-IP address mappings AND the authoritative name server?',
+        options: [
+          { key: 'A', text: 'Fast Flux' },
+          { key: 'B', text: 'Double IP Flux' },
+          { key: 'C', text: 'Domain Shadowing' },
+          { key: 'D', text: 'DNS Tunneling' },
+        ],
+        ans: 'B',
+        exp: 'تقنية Double IP Flux تغيّر بسرعة كلاً من ربط اسم المضيف بالـ IP وخادم الأسماء المعتمد.',
+        expEn: 'Double IP Flux rapidly rotates both A/AAAA IP mappings and authoritative name servers.'
+      },
+      {
+        id: 's4-q14', sheet: 4, num: 14, type: 'mcq',
+        q: 'In DNS tunneling, which DNS record type is commonly altered to store commands sent to infected host bots as DNS replies?',
+        options: [
+          { key: 'A', text: 'PTR' },
+          { key: 'B', text: 'SOA' },
+          { key: 'C', text: 'TXT' },
+          { key: 'D', text: 'NS' },
+        ],
+        ans: 'C',
+        exp: 'يُستخدم سجل TXT غالباً لتخزين الأوامر المرسلة إلى الأجهزة المصابة كردود DNS.',
+        expEn: 'DNS TXT records are commonly used to carry C2 commands or tunneled data in replies.'
+      },
+      {
+        id: 's4-q15', sheet: 4, num: 15, type: 'mcq',
+        q: 'What happens when a rogue DHCP server provides a legitimate client with an invalid IP address or invalid default gateway IP address?',
+        options: [
+          { key: 'A', text: 'A Denial of Service (DoS) attack on the DHCP client' },
+          { key: 'B', text: 'A Stored XSS attack' },
+          { key: 'C', text: 'A TCP Reset attack' },
+          { key: 'D', text: 'A Domain Generation Algorithm execution' },
+        ],
+        ans: 'A',
+        exp: 'توزيع IP أو Default Gateway غير صالح يسبب هجوم حجب الخدمة (DoS) على عميل DHCP.',
+        expEn: 'A rogue DHCP server handing out bad IPs or gateways causes a DoS for clients.'
+      },
+      {
+        id: 's4-q16', sheet: 4, num: 16, type: 'mcq',
+        q: 'In HTTP server connection logs, which status code category indicates Redirection?',
+        options: [
+          { key: 'A', text: '1xx' },
+          { key: 'B', text: '2xx' },
+          { key: 'C', text: '3xx' },
+          { key: 'D', text: '4xx' },
+        ],
+        ans: 'C',
+        exp: 'أكواد الحالة من الفئة 3xx في HTTP تشير إلى إعادة التوجيه (Redirection).',
+        expEn: 'HTTP 3xx status codes indicate redirection.'
+      },
+      {
+        id: 's4-q17', sheet: 4, num: 17, type: 'mcq',
+        q: 'How does an HTTP 302 Cushioning attack operate?',
+        options: [
+          { key: 'A', text: 'It embeds a hidden HTML frame inside a parent web page.' },
+          { key: 'B', text: 'It uses a chain of 302 Found HTTP response status codes to redirect a browser through multiple URLs before landing on an exploit page.' },
+          { key: 'C', text: 'It compromises domain registration logins to create unauthorized subdomains.' },
+          { key: 'D', text: 'It exploits an open SMTP mail relay server to distribute spam.' },
+        ],
+        ans: 'B',
+        exp: 'يعتمد هجوم HTTP 302 Cushioning على سلسلة من إعادة التوجيه بكود 302 Found لإيصال المتصفح لصفحة الاستغلال.',
+        expEn: 'HTTP 302 Cushioning chains 302 redirects across URLs to evade filters before reaching an exploit.'
+      },
+      {
+        id: 's4-q18', sheet: 4, num: 18, type: 'mcq',
+        q: 'What is the prerequisite for a threat actor to execute a Domain Shadowing attack?',
+        options: [
+          { key: 'A', text: 'Obtaining access to the physical switch port.' },
+          { key: 'B', text: 'Compromising domain owner registration account credentials.' },
+          { key: 'C', text: 'Finding an open SMTP relay server.' },
+          { key: 'D', text: 'Performing a port sweep on closed UDP ports.' },
+        ],
+        ans: 'B',
+        exp: 'يتطلب هجوم Domain Shadowing اختراق بيانات دخول حساب تسجيل النطاق لإنشاء نطاقات فرعية ضارة.',
+        expEn: 'Domain shadowing requires compromising the registrar account to add unauthorized subdomains.'
+      },
+      {
+        id: 's4-q19', sheet: 4, num: 19, type: 'mcq',
+        q: "What is an 'Open mail relay server' in the context of email threats?",
+        options: [
+          { key: 'A', text: 'A server that automatically strips malicious attachments.' },
+          { key: 'B', text: 'An SMTP server configured to allow anybody on the internet to send mail through it.' },
+          { key: 'C', text: 'A DNS server that resolves queries outside its administrative domain.' },
+          { key: 'D', text: 'A web proxy used to filter phishing links.' },
+        ],
+        ans: 'B',
+        exp: 'خادم البريد المفتوح (Open mail relay) هو خادم SMTP يسمح لأي شخص على الإنترنت بإرسال البريد عبره.',
+        expEn: 'An open mail relay is an SMTP server that accepts and forwards mail for anyone on the internet.'
+      },
+      {
+        id: 's4-q20', sheet: 4, num: 20, type: 'mcq',
+        q: 'What are the two main types of Cross-Site Scripting (XSS) attacks?',
+        options: [
+          { key: 'A', text: 'Blind and Non-blind' },
+          { key: 'B', text: 'Amplification and Reflection' },
+          { key: 'C', text: 'Stored (persistent) and Reflected (non-persistent)' },
+          { key: 'D', text: 'Fast Flux and Double Flux' },
+        ],
+        ans: 'C',
+        exp: 'النوعان الرئيسيان لهجوم XSS هما: Stored (دائم) وReflected (غير دائم).',
+        expEn: 'The two main XSS categories are Stored (persistent) and Reflected (non-persistent).'
+      },
+
+      // ==================== SHEET 4: Lectures 7 & 8 (T/F 21-40) ====================
+      {
+        id: 's4-q21', sheet: 4, num: 21, type: 'tf',
+        q: 'In Layer 4 (Transport Layer), a UDP Protocol Data Unit (PDU) is referred to as a segment.',
+        ans: 'FALSE',
+        exp: 'خطأ، في TCP يُسمى Segment، أما في UDP فيُسمى Datagram.',
+        expEn: 'False. TCP\'s Layer 4 PDU is a Segment; UDP\'s is a Datagram.'
+      },
+      {
+        id: 's4-q22', sheet: 4, num: 22, type: 'tf',
+        q: 'IPv4 natively validates whether the source IP address in a packet actually originated from that host.',
+        ans: 'FALSE',
+        exp: 'خطأ، بروتوكول IPv4 لا يتحقق من صحة عنوان المصدر، مما يسمح بانتحال الـ IP.',
+        expEn: 'False. IPv4 does not natively verify source IP authenticity, enabling spoofing.'
+      },
+      {
+        id: 's4-q23', sheet: 4, num: 23, type: 'tf',
+        q: 'The Version field in an IPv4 header contains the 4-bit binary value 0100.',
+        ans: 'TRUE',
+        exp: 'صحيح، قيمة حقل Version في IPv4 هي 0100 (الرقم 4 بالثنائي).',
+        expEn: 'True. The IPv4 Version field is 4 bits set to 0100 (4).'
+      },
+      {
+        id: 's4-q24', sheet: 4, num: 24, type: 'tf',
+        q: 'The maximum possible size of an IPv4 packet, including header and user data, is 65,535 bytes.',
+        ans: 'TRUE',
+        exp: 'صحيح، لأن حقل Total Length حجمه 2 bytes، فأقصى حجم للحزمة هو 65,535 bytes.',
+        expEn: 'True. Total Length is 16 bits, allowing a maximum IPv4 packet size of 65,535 bytes.'
+      },
+      {
+        id: 's4-q25', sheet: 4, num: 25, type: 'tf',
+        q: 'In the IPv4 Protocol field, common values include ICMP (1), TCP (6), and UDP (17).',
+        ans: 'TRUE',
+        exp: 'صحيح، القيم الشائعة هي ICMP = 1، وTCP = 6، وUDP = 17.',
+        expEn: 'True. Standard IPv4 protocol numbers include ICMP (1), TCP (6), and UDP (17).'
+      },
+      {
+        id: 's4-q26', sheet: 4, num: 26, type: 'tf',
+        q: 'ICMPv6 is completely immune to the reconnaissance and DoS flood attacks that affect ICMPv4.',
+        ans: 'FALSE',
+        exp: 'خطأ، ICMPv6 عُرضة لنفس أنواع هجمات الاستطلاع وDoS التي تصيب ICMPv4.',
+        expEn: 'False. ICMPv6 is still vulnerable to reconnaissance and DoS flood attacks.'
+      },
+      {
+        id: 's4-q27', sheet: 4, num: 27, type: 'tf',
+        q: 'Threat actors can use ICMP redirects to lure a target host into sending traffic through a compromised device, creating a Man-in-the-Middle (MiTM) attack.',
+        ans: 'TRUE',
+        exp: 'صحيح، رسائل ICMP redirects تُستخدم لتوجيه حركة الضحية عبر جهاز مخترق لتنفيذ MiTM.',
+        expEn: 'True. Spoofed ICMP redirects can reroute a victim through an attacker for MiTM.'
+      },
+      {
+        id: 's4-q28', sheet: 4, num: 28, type: 'tf',
+        q: 'Blind spoofing is primarily used to hijack already-authorized, active TCP sessions.',
+        ans: 'FALSE',
+        exp: 'خطأ، الـ Blind spoofing يُستخدم في هجمات DoS، بينما اختطاف الجلسات يستخدم Non-blind spoofing.',
+        expEn: 'False. Blind spoofing is mostly used for DoS; session hijacking relies on non-blind spoofing.'
+      },
+      {
+        id: 's4-q29', sheet: 4, num: 29, type: 'tf',
+        q: "When a threat actor performs MAC address spoofing on a LAN, the switch overwrites its CAM table entry and forwards frames meant for the target host to the attacker's port.",
+        ans: 'TRUE',
+        exp: 'صحيح، يحدّث السويتش جدول CAM ويرسل الإطارات الموجهة للضحية إلى منفذ المهاجم.',
+        expEn: 'True. MAC spoofing can poison the switch CAM table and divert frames to the attacker\'s port.'
+      },
+      {
+        id: 's4-q30', sheet: 4, num: 30, type: 'tf',
+        q: 'Normal termination of a TCP session uses a three-way handshake exchange with SYN and ACK flags.',
+        ans: 'FALSE',
+        exp: 'خطأ، إنهاء جلسة TCP يتم بعملية رباعية (four-way exchange) باستخدام أعلام FIN وACK.',
+        expEn: 'False. TCP teardown uses a four-way FIN/ACK exchange, not the three-way SYN handshake.'
+      },
+      {
+        id: 's4-q31', sheet: 4, num: 31, type: 'tf',
+        q: 'In a successful TCP session hijacking attack, the threat actor can send data to the target device but cannot receive data back from it.',
+        ans: 'TRUE',
+        exp: 'صحيح، المهاجم يمكنه إرسال البيانات إلى الهدف ولكن لا يمكنه تلقي الردود منه.',
+        expEn: 'True. In blind/injected hijacking, the attacker can send spoofed data but cannot receive the victim\'s replies.'
+      },
+      {
+        id: 's4-q32', sheet: 4, num: 32, type: 'tf',
+        q: 'UDP provides built-in default encryption to protect real-time applications like VoIP and media streaming.',
+        ans: 'FALSE',
+        exp: 'خطأ، بروتوكول UDP غير محمي بأي تشفير افتراضي.',
+        expEn: 'False. UDP provides no built-in encryption by default.'
+      },
+      {
+        id: 's4-q33', sheet: 4, num: 33, type: 'tf',
+        q: 'During a UDP flood attack, sweeping closed ports causes the target server to reply with ICMP port unreachable messages, consuming network bandwidth.',
+        ans: 'TRUE',
+        exp: 'صحيح، إرسال الحزم للمنافذ المغلقة يجبر الخادم على الرد بـ ICMP port unreachable مما يستهلك عرض النطاق.',
+        expEn: 'True. Flooding closed UDP ports triggers ICMP port unreachable responses that consume bandwidth.'
+      },
+      {
+        id: 's4-q34', sheet: 4, num: 34, type: 'tf',
+        q: "ARP cache poisoning relies on sending spoofed gratuitous ARP replies to associate the attacker's MAC address with another host's IP address.",
+        ans: 'TRUE',
+        exp: 'صحيح، يرسل المهاجم ردود gratuitous ARP مزيفة لتسميم ذاكرة ARP.',
+        expEn: 'True. ARP poisoning uses spoofed (often gratuitous) ARP replies to map an IP to the attacker\'s MAC.'
+      },
+      {
+        id: 's4-q35', sheet: 4, num: 35, type: 'tf',
+        q: 'A DNS open resolver is a DNS server that only answers queries from hosts inside its own local administrative domain.',
+        ans: 'FALSE',
+        exp: 'خطأ، الـ DNS open resolver يرد على استعلامات العملاء خارج نطاقه الإداري (مثل Google DNS 8.8.8.8).',
+        expEn: 'False. An open resolver answers recursive queries for external clients outside its local domain.'
+      },
+      {
+        id: 's4-q36', sheet: 4, num: 36, type: 'tf',
+        q: 'Domain Generation Algorithms (DGAs) are used by malware to randomly generate domain names as rendezvous points for Command and Control (C&C) servers.',
+        ans: 'TRUE',
+        exp: 'صحيح، تستخدم البرمجيات الخبيثة خوارزميات DGA لتوليد أسماء نطاقات عشوائية للاتصال بخوادم C&C.',
+        expEn: 'True. DGAs generate rotating domains so malware can locate C2 infrastructure.'
+      },
+      {
+        id: 's4-q37', sheet: 4, num: 37, type: 'tf',
+        q: 'DNS tunneling places non-DNS traffic inside legitimate-looking DNS traffic to bypass security controls.',
+        ans: 'TRUE',
+        exp: 'صحيح، يخفي نفق DNS حركة مرور غير تابعة لـ DNS داخل استعلامات وردود DNS لتجاوز الحماية.',
+        expEn: 'True. DNS tunneling embeds non-DNS payloads inside DNS queries and responses.'
+      },
+      {
+        id: 's4-q38', sheet: 4, num: 38, type: 'tf',
+        q: 'During normal DHCP operation, the client broadcasts a DHCPREQUEST message, and the server responds with a unicast DHCPACK.',
+        ans: 'TRUE',
+        exp: 'صحيح، يرسل العميل DHCPREQUEST كبث عام، ويرد الخادم بـ DHCPACK كإرسال أحادي (Unicast).',
+        expEn: 'True. Clients broadcast DHCPREQUEST, and servers typically reply with a unicast DHCPACK.'
+      },
+      {
+        id: 's4-q39', sheet: 4, num: 39, type: 'tf',
+        q: 'An inline frame (iFrame) is an HTML element that loads another HTML page within a parent web page and can be abused by attackers to deliver exploit kits.',
+        ans: 'TRUE',
+        exp: 'صحيح، عنصر iFrame يحمّل صفحة أخرى داخل الصفحة الأساسية ويمكن استغلاله لنشر أدوات الاستغلال.',
+        expEn: 'True. iFrames embed one HTML document inside another and can be abused to load exploit kits.'
+      },
+      {
+        id: 's4-q40', sheet: 4, num: 40, type: 'tf',
+        q: 'SQL injection attacks occur because web applications enforce overly strict input validation on user-submitted queries.',
+        ans: 'FALSE',
+        exp: 'خطأ، تحدث هجمات الحقن بسبب ضعف أو عدم كفاية التحقق من المدخلات (insufficient validation).',
+        expEn: 'False. SQL injection stems from insufficient or improper input validation/parameterization.'
+      },
+    ];
+
+    // App State
+    let activeSheet = 'all';
+    let activeType = 'all';
+    const userAnswers = {};
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Fisher-Yates shuffle (in-place)
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Shuffle both question order and MCQ option order (updating correct answer key)
+    function shuffleQuizData() {
+      shuffleArray(QUESTIONS);
+      for (const q of QUESTIONS) {
+        if (q.type === 'mcq' && Array.isArray(q.options)) {
+          const correctText = q.options.find(opt => opt.key === q.ans)?.text;
+          const shuffledTexts = shuffleArray(q.options.map(opt => opt.text));
+          q.options = shuffledTexts.map((text, idx) => ({
+            key: LETTERS[idx],
+            text
+          }));
+          if (correctText !== undefined) {
+            const newCorrect = q.options.find(opt => opt.text === correctText);
+            if (newCorrect) q.ans = newCorrect.key;
+          }
+        }
+      }
+    }
+
+    // DOM Elements
+    const questionsContainer = document.getElementById('questionsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const statAnsweredEl = document.getElementById('statAnswered');
+    const statCorrectEl = document.getElementById('statCorrect');
+    const statWrongEl = document.getElementById('statWrong');
+    const statScoreEl = document.getElementById('statScore');
+    const progressBarEl = document.getElementById('progressBar');
+    const resetModal = document.getElementById('resetModal');
+
+    // SVG Icons
+    const checkIcon = `<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+    const xIcon = `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+
+    // Update live scoreboard & progress bar
+    function updateStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.ans) correct++;
+          else wrong++;
+        }
+      }
+
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const progressPct = Math.round((answered / total) * 100);
+
+      statAnsweredEl.textContent = `${answered} / ${total}`;
+      statCorrectEl.textContent = correct;
+      statWrongEl.textContent = wrong;
+      statScoreEl.textContent = `${pct}%`;
+      progressBarEl.style.width = `${progressPct}%`;
+    }
+
+    // Filter questions according to active tabs
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        const sheetMatch = activeSheet === 'all' || String(q.sheet) === activeSheet;
+        const typeMatch = activeType === 'all' || q.type === activeType;
+        return sheetMatch && typeMatch;
+      });
+    }
+
+    // Render all visible question cards
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      visibleCountEl.textContent = `Showing ${list.length} question${list.length === 1 ? '' : 's'}`;
+
+      if (list.length === 0) {
+        questionsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      questionsContainer.innerHTML = list.map(q => buildQuestionCard(q)).join('');
+    }
+
+    // Build HTML for a single question card
+    function buildQuestionCard(q) {
+      const selected = userAnswers[q.id];
+      const isAnswered = selected !== undefined;
+      const isCorrect = isAnswered && selected === q.ans;
+
+      let sheetBadge = '';
+      if (q.sheet === 1) {
+        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Sheet 1</span>`;
+      } else if (q.sheet === 2) {
+        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Sheet 2</span>`;
+      } else if (q.sheet === 3) {
+        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Sheet 3</span>`;
+      } else {
+        sheetBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Sheet 4</span>`;
+      }
+
+      const typeBadge = q.type === 'mcq'
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">MCQ</span>`
+        : `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">T / F</span>`;
+
+      const options = q.type === 'mcq'
+        ? q.options
+        : [{ key: 'TRUE', text: 'TRUE / صح' }, { key: 'FALSE', text: 'FALSE / خطأ' }];
+
+      const gridClass = q.type === 'tf'
+        ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+        : 'grid grid-cols-1 gap-2.5';
+
+      const optionsHTML = options.map(opt => {
+        let btnClasses = 'bg-slate-800/70 hover:bg-slate-800 border-slate-700/80 text-slate-200 cursor-pointer';
+        let iconHTML = '';
+
+        if (isAnswered) {
+          if (opt.key === q.ans) {
+            btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default';
+            iconHTML = checkIcon;
+          } else if (opt.key === selected && !isCorrect) {
+            btnClasses = 'bg-rose-500/15 border-rose-500 text-rose-200 cursor-default';
+            iconHTML = xIcon;
+          } else {
+            btnClasses = 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-default opacity-70';
+          }
+        }
+
+        const keyBadge = q.type === 'mcq'
+          ? `<span class="w-7 h-7 rounded-lg bg-slate-950/60 border border-slate-700/70 flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>`
+          : '';
+
+        return `
+          <button
+            type="button"
+            data-qid="${q.id}"
+            data-val="${opt.key}"
+            ${isAnswered ? 'disabled' : ''}
+            class="option-btn w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left text-sm font-medium transition-all duration-150 ${btnClasses}"
+          >
+            <span class="flex items-center gap-3 min-w-0">
+              ${keyBadge}
+              <span class="break-words">${opt.text}</span>
+            </span>
+            ${iconHTML}
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHTML = isAnswered ? `
+        <div class="mt-4 rounded-xl border p-3.5 fade-in ${isCorrect
+          ? 'bg-emerald-500/10 border-emerald-500/40'
+          : 'bg-rose-500/10 border-rose-500/40'
+        }">
+          <div class="flex items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+            ${isCorrect ? checkIcon : xIcon}
+            <span>${isCorrect ? 'Correct! / إجابة صحيحة' : 'Wrong! / إجابة خاطئة'}</span>
+            ${!isCorrect ? `<span class="ml-auto text-xs font-semibold text-emerald-300">Correct Answer: ${q.ans}</span>` : ''}
+          </div>
+          <div class="mt-2.5 space-y-1.5">
+            <p class="text-sm text-slate-100 leading-relaxed" dir="ltr"><span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1.5">EN:</span>${q.expEn}</p>
+            <p class="text-sm text-slate-200 ar-text leading-relaxed"><span class="text-xs font-semibold text-slate-400 ml-1.5">عربي:</span>${q.exp}</p>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <article id="card-${q.id}" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-bold text-slate-400">Q${q.num}</span>
+            ${sheetBadge}
+            ${typeBadge}
+          </div>
+          <h3 class="text-base font-semibold text-white leading-snug mb-4">${q.q}</h3>
+          <div class="${gridClass}">
+            ${optionsHTML}
+          </div>
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    // Handle option click with instant feedback (event delegation)
+    questionsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (!btn || btn.disabled) return;
+
+      const qid = btn.dataset.qid;
+      const val = btn.dataset.val;
+      if (userAnswers[qid] !== undefined) return;
+
+      userAnswers[qid] = val;
+      updateStats();
+
+      // Re-render only the clicked question card for snappy performance
+      const q = QUESTIONS.find(item => item.id === qid);
+      const oldCard = document.getElementById(`card-${qid}`);
+      if (q && oldCard) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = buildQuestionCard(q).trim();
+        oldCard.replaceWith(wrapper.firstChild);
+      }
+    });
+
+    // Sheet filter tabs
+    document.querySelectorAll('.sheet-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeSheet = tab.dataset.sheet;
+        document.querySelectorAll('.sheet-tab').forEach(t => {
+          const active = t.dataset.sheet === activeSheet;
+          t.className = active
+            ? 'sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-cyan-500/20 border-cyan-400 text-cyan-300'
+            : 'sheet-tab px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+        });
+        renderQuestions();
+      });
+    });
+
+    // Type sub-filter tabs
+    document.querySelectorAll('.type-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeType = tab.dataset.type;
+        document.querySelectorAll('.type-tab').forEach(t => {
+          const active = t.dataset.type === activeType;
+          t.className = active
+            ? 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900'
+            : 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+        });
+        renderQuestions();
+      });
+    });
+
+    // Custom reset modal handlers
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      for (const key of Object.keys(userAnswers)) {
+        delete userAnswers[key];
+      }
+      resetModal.classList.add('hidden');
+      shuffleQuizData();
+      updateStats();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Instant shuffle button
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      shuffleQuizData();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initial shuffle & render
+    shuffleQuizData();
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>
