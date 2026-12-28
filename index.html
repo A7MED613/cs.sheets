@@ -125,7 +125,7 @@
         </button>
       </div>
 
-      <div id="sheetsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div id="sheetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ==================== VIEW 2: QUIZ VIEW ==================== -->
@@ -144,6 +144,7 @@
           <button data-type="all" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900">All</button>
           <button data-type="mcq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">MCQ</button>
           <button data-type="tf" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">True / False</button>
+          <button data-type="msq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-amber-950/50 border-amber-500/40 text-amber-200 hover:bg-amber-900/50">MSQ (تبع الميدتيرم)</button>
           <span id="visibleCount" class="text-xs text-slate-400 ml-1">0 questions</span>
         </div>
       </div>
@@ -240,7 +241,8 @@
     const MODE_META = {
       final: { key: 'final', title: 'Final Exam Bank', label: 'Final Only', desc: 'Bank_Fin_Exam_IOT (T/F & MCQ)', badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' },
       others: { key: 'others', title: 'Other 3 Banks', label: '3 Banks', desc: 'BankQ1 + Mid + BankQ2 (Deduplicated)', badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
-      all: { key: 'all', title: 'All Questions Combined', label: 'All Combined', desc: 'Final + 3 Banks (No Duplicates)', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+      all: { key: 'all', title: 'All Questions Combined', label: 'All Combined', desc: 'Final + 3 Banks + Midterm MSQ', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+      midterm_msq: { key: 'midterm_msq', title: 'تبع الميدتيرم — MSQ Section', label: 'تبع الميدتيرم (MSQ)', desc: 'Multiple Select Questions (23 Questions)', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
     };
 
     const FINAL_QUESTIONS = [
@@ -381,7 +383,33 @@
       { id: 'm-tf-7', src: 'others', type: 'tf', q: 'LoRaWAN is commonly used for long-distance communication with low power consumption.', ar: 'تُستخدم LoRaWAN عادةً للاتصال لمسافات بعيدة مع استهلاك منخفض للطاقة.', ans: 'TRUE' },
     ];
 
-    const ALL_QUESTIONS = [...FINAL_QUESTIONS, ...OTHER_QUESTIONS];
+    const MSQ_QUESTIONS = [
+      { id: 'm-msq-1', src: 'midterm', type: 'msq', q: 'Which of the following are basic elements of an IoT system?', ar: 'أي مما يلي يُعد من العناصر الأساسية لنظام إنترنت الأشياء؟', options: [{ key: 'A', text: 'Physical Things' }, { key: 'B', text: 'Sensing' }, { key: 'C', text: 'Connectivity' }, { key: 'D', text: 'Processing' }, { key: 'E', text: 'Printing Documents' }], ans: ['A', 'B', 'C', 'D'] },
+      { id: 'm-msq-2', src: 'midterm', type: 'msq', q: 'Which of the following are examples of physical things in IoT?', ar: 'أي مما يلي يُعد أمثلة على الأشياء المادية في إنترنت الأشياء؟', options: [{ key: 'A', text: 'Smart Meter' }, { key: 'B', text: 'Industrial Machine' }, { key: 'C', text: 'Drone' }, { key: 'D', text: 'Agricultural Pump' }, { key: 'E', text: 'Web Browser' }], ans: ['A', 'B', 'C', 'D'] },
+      { id: 'm-msq-3', src: 'midterm', type: 'msq', q: 'Which of the following are stages in the evolution of IoT described in the material?', ar: 'أي مما يلي يُعد من مراحل تطور إنترنت الأشياء المذكورة في المادة؟', options: [{ key: 'A', text: 'Automation' }, { key: 'B', text: 'Embedded Systems' }, { key: 'C', text: 'Machine-to-Machine Communication' }, { key: 'D', text: 'Internet Connectivity' }, { key: 'E', text: 'IoT Integration' }, { key: 'F', text: 'Word Processing' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-4', src: 'midterm', type: 'msq', q: 'Which of the following are characteristics of IoT?', ar: 'أي مما يلي يُعد من خصائص إنترنت الأشياء؟', options: [{ key: 'A', text: 'Connectivity' }, { key: 'B', text: 'Sensing' }, { key: 'C', text: 'Intelligence' }, { key: 'D', text: 'Heterogeneity' }, { key: 'E', text: 'Scalability' }, { key: 'F', text: 'Real-Time Operation' }, { key: 'G', text: 'Automation' }], ans: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] },
+      { id: 'm-msq-5', src: 'midterm', type: 'msq', q: 'Which of the following may differ between heterogeneous IoT devices?', ar: 'أي مما يلي قد يختلف بين أجهزة إنترنت الأشياء المتنوعة؟', options: [{ key: 'A', text: 'Hardware' }, { key: 'B', text: 'Operating Systems' }, { key: 'C', text: 'Communication Protocols' }, { key: 'D', text: 'Power Requirements' }, { key: 'E', text: 'Processing Capabilities' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-6', src: 'midterm', type: 'msq', q: 'Which components may be found inside an IoT Thing?', ar: 'أي المكونات التالية يمكن أن توجد داخل الشيء المتصل بإنترنت الأشياء؟', options: [{ key: 'A', text: 'Sensors' }, { key: 'B', text: 'Actuators' }, { key: 'C', text: 'Microcontroller' }, { key: 'D', text: 'Communication Interface' }, { key: 'E', text: 'Power Supply' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-7', src: 'midterm', type: 'msq', q: 'Which of the following are common measurements performed by sensors?', ar: 'أي مما يلي يُعد من القياسات الشائعة التي تنفذها الحساسات؟', options: [{ key: 'A', text: 'Temperature' }, { key: 'B', text: 'Humidity' }, { key: 'C', text: 'Pressure' }, { key: 'D', text: 'Motion' }, { key: 'E', text: 'Distance' }, { key: 'F', text: 'Light' }], ans: ['A', 'B', 'C', 'D', 'E', 'F'] },
+      { id: 'm-msq-8', src: 'midterm', type: 'msq', q: 'Which of the following are examples of actuators?', ar: 'أي مما يلي يُعد أمثلة على المشغلات؟', options: [{ key: 'A', text: 'LED' }, { key: 'B', text: 'Relay' }, { key: 'C', text: 'Servo Motor' }, { key: 'D', text: 'DC Motor' }, { key: 'E', text: 'Solenoid' }, { key: 'F', text: 'DHT22 Sensor' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-9', src: 'midterm', type: 'msq', q: 'Which capabilities make ESP32 suitable for IoT education and development?', ar: 'ما الإمكانات التي تجعل ESP32 مناسباً لتعليم وتطوير إنترنت الأشياء؟', options: [{ key: 'A', text: 'Microcontroller' }, { key: 'B', text: 'Wi-Fi' }, { key: 'C', text: 'Bluetooth' }, { key: 'D', text: 'GPIO' }, { key: 'E', text: 'ADC' }, { key: 'F', text: 'PWM' }], ans: ['A', 'B', 'C', 'D', 'E', 'F'] },
+      { id: 'm-msq-10', src: 'midterm', type: 'msq', q: 'Which functions can an IoT Gateway perform?', ar: 'ما الوظائف التي يمكن أن تنفذها بوابة إنترنت الأشياء؟', options: [{ key: 'A', text: 'Protocol Translation' }, { key: 'B', text: 'Data Aggregation' }, { key: 'C', text: 'Filtering' }, { key: 'D', text: 'Security' }, { key: 'E', text: 'Local Processing' }, { key: 'F', text: 'Device Management' }], ans: ['A', 'B', 'C', 'D', 'E', 'F'] },
+      { id: 'm-msq-11', src: 'midterm', type: 'msq', q: 'Which communication technologies are mentioned as IoT connectivity options?', ar: 'ما تقنيات الاتصال المذكورة كخيارات للاتصال في إنترنت الأشياء؟', options: [{ key: 'A', text: 'Wi-Fi' }, { key: 'B', text: 'Bluetooth/BLE' }, { key: 'C', text: 'Zigbee' }, { key: 'D', text: 'LoRaWAN' }, { key: 'E', text: 'Ethernet' }, { key: 'F', text: 'Cellular' }], ans: ['A', 'B', 'C', 'D', 'E', 'F'] },
+      { id: 'm-msq-12', src: 'midterm', type: 'msq', q: 'Which of the following are examples of cellular IoT technologies or generations?', ar: 'أي مما يلي يُعد أمثلة على تقنيات أو أجيال الاتصال الخلوي المستخدمة في إنترنت الأشياء؟', options: [{ key: 'A', text: '4G' }, { key: 'B', text: '5G' }, { key: 'C', text: 'NB-IoT' }, { key: 'D', text: 'LTE-M' }, { key: 'E', text: 'HDMI' }], ans: ['A', 'B', 'C', 'D'] },
+      { id: 'm-msq-13', src: 'midterm', type: 'msq', q: 'Which of the following are IoT services?', ar: 'أي مما يلي يُعد من خدمات إنترنت الأشياء؟', options: [{ key: 'A', text: 'Monitoring' }, { key: 'B', text: 'Data Storage' }, { key: 'C', text: 'Analytics' }, { key: 'D', text: 'Device Management' }, { key: 'E', text: 'Notification' }, { key: 'F', text: 'Remote Control' }, { key: 'G', text: 'API' }], ans: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] },
+      { id: 'm-msq-14', src: 'midterm', type: 'msq', q: 'Which of the following are IoT application areas?', ar: 'أي مما يلي يُعد من مجالات تطبيق إنترنت الأشياء؟', options: [{ key: 'A', text: 'Smart Home' }, { key: 'B', text: 'Smart City' }, { key: 'C', text: 'Smart Agriculture' }, { key: 'D', text: 'Smart Healthcare' }, { key: 'E', text: 'Industrial IoT' }, { key: 'F', text: 'Smart Transportation' }, { key: 'G', text: 'Smart Energy' }, { key: 'H', text: 'Environmental Monitoring' }], ans: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] },
+      { id: 'm-msq-15', src: 'midterm', type: 'msq', q: 'Which statements correctly describe the difference between Traditional Internet and IoT?', ar: 'أي العبارات التالية تصف بشكل صحيح الفرق بين الإنترنت التقليدي وإنترنت الأشياء؟', options: [{ key: 'A', text: 'Traditional Internet mainly focuses on humans and computers.' }, { key: 'B', text: 'IoT focuses on things and devices.' }, { key: 'C', text: 'IoT commonly uses sensor data.' }, { key: 'D', text: 'IoT supports automation.' }, { key: 'E', text: 'IoT interacts with the physical world.' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-16', src: 'midterm', type: 'msq', q: 'Which elements may be included in an IoT system architecture?', ar: 'ما العناصر التي يمكن أن تتضمنها معمارية نظام إنترنت الأشياء؟', options: [{ key: 'A', text: 'Physical Environment' }, { key: 'B', text: 'IoT Device' }, { key: 'C', text: 'Gateway' }, { key: 'D', text: 'Processing and Storage' }, { key: 'E', text: 'Application' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-17', src: 'midterm', type: 'msq', q: 'Which of the following are common stages in IoT data flow?', ar: 'أي مما يلي يُعد من المراحل الشائعة لتدفق البيانات في إنترنت الأشياء؟', options: [{ key: 'A', text: 'Sensing' }, { key: 'B', text: 'Data Acquisition' }, { key: 'C', text: 'Local Processing' }, { key: 'D', text: 'Communication' }, { key: 'E', text: 'Message Transport' }, { key: 'F', text: 'Data Processing' }, { key: 'G', text: 'Storage' }, { key: 'H', text: 'Visualization' }, { key: 'I', text: 'Notification' }, { key: 'J', text: 'Actuation' }], ans: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] },
+      { id: 'm-msq-18', src: 'midterm', type: 'msq', q: 'Which of the following are the three layers of the Three-Layer IoT Architecture?', ar: 'ما الطبقات الثلاث لمعمارية إنترنت الأشياء ذات الطبقات الثلاث؟', options: [{ key: 'A', text: 'Perception Layer' }, { key: 'B', text: 'Network Layer' }, { key: 'C', text: 'Application Layer' }, { key: 'D', text: 'Business Layer' }, { key: 'E', text: 'Storage Layer' }], ans: ['A', 'B', 'C'] },
+      { id: 'm-msq-19', src: 'midterm', type: 'msq', q: 'Which components may belong to the Perception Layer?', ar: 'أي المكونات التالية يمكن أن تنتمي إلى طبقة الإدراك؟', options: [{ key: 'A', text: 'Sensors' }, { key: 'B', text: 'RFID' }, { key: 'C', text: 'Cameras' }, { key: 'D', text: 'Actuators' }, { key: 'E', text: 'GPS/GNSS Receiver' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-20', src: 'midterm', type: 'msq', q: 'Which functions are associated with the Network Layer?', ar: 'ما الوظائف المرتبطة بطبقة الشبكة؟', options: [{ key: 'A', text: 'Addressing' }, { key: 'B', text: 'Packet Forwarding' }, { key: 'C', text: 'Routing' }, { key: 'D', text: 'Data Transmission' }, { key: 'E', text: 'Interconnecting Networks' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-21', src: 'midterm', type: 'msq', q: 'Which are the five layers of the Five-Layer IoT Architecture?', ar: 'ما الطبقات الخمس لمعمارية إنترنت الأشياء ذات الطبقات الخمس؟', options: [{ key: 'A', text: 'Device Layer' }, { key: 'B', text: 'Connectivity Layer' }, { key: 'C', text: 'Processing Layer' }, { key: 'D', text: 'Application Layer' }, { key: 'E', text: 'Business Layer' }, { key: 'F', text: 'Presentation Layer' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+      { id: 'm-msq-22', src: 'midterm', type: 'msq', q: 'Which functions are associated with the Business Layer?', ar: 'ما الوظائف أو العناصر المرتبطة بطبقة الأعمال؟', options: [{ key: 'A', text: 'Business Processes' }, { key: 'B', text: 'KPIs' }, { key: 'C', text: 'Policies' }, { key: 'D', text: 'Decision Making' }, { key: 'E', text: 'Cost' }, { key: 'F', text: 'ROI' }, { key: 'G', text: 'User Requirements' }, { key: 'H', text: 'Business Intelligence' }], ans: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] },
+      { id: 'm-msq-23', src: 'midterm', type: 'msq', q: 'Which communication models are included in the IoT Functional Architecture topics?', ar: 'ما أنماط الاتصال التي تتضمنها موضوعات المعمارية الوظيفية لإنترنت الأشياء؟', options: [{ key: 'A', text: 'Device-to-Device (D2D)' }, { key: 'B', text: 'Device-to-Gateway (D2G)' }, { key: 'C', text: 'Device-to-Cloud (D2C)' }, { key: 'D', text: 'Gateway-to-Cloud' }, { key: 'E', text: 'Edge-to-Cloud' }], ans: ['A', 'B', 'C', 'D', 'E'] },
+    ];
+
+    const ALL_QUESTIONS = [...FINAL_QUESTIONS, ...OTHER_QUESTIONS, ...MSQ_QUESTIONS];
 
     const STORAGE_KEY = 'b7r_iot_quiz_stats_v1';
     const LETTERS = ['A', 'B', 'C', 'D'];
@@ -407,6 +435,7 @@
     function getQuestionsForMode(mode) {
       if (mode === 'final') return FINAL_QUESTIONS;
       if (mode === 'others') return OTHER_QUESTIONS;
+      if (mode === 'midterm_msq') return MSQ_QUESTIONS;
       return ALL_QUESTIONS;
     }
 
@@ -424,6 +453,7 @@
         options: q.options ? q.options.map(o => ({ ...o })) : undefined
       }));
       shuffleArray(cloned);
+      const MSQ_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
       for (const q of cloned) {
         if (q.type === 'mcq' && q.options) {
           const correctText = q.options.find(o => o.key === q.ans)?.text;
@@ -431,6 +461,11 @@
           q.options = texts.map((text, idx) => ({ key: LETTERS[idx], text }));
           const found = q.options.find(o => o.text === correctText);
           if (found) q.ans = found.key;
+        } else if (q.type === 'msq' && q.options) {
+          const correctTexts = new Set(q.options.filter(o => q.ans.includes(o.key)).map(o => o.text));
+          const texts = shuffleArray(q.options.map(o => o.text));
+          q.options = texts.map((text, idx) => ({ key: MSQ_LETTERS[idx], text }));
+          q.ans = q.options.filter(o => correctTexts.has(o.text)).map(o => o.key);
         }
       }
       return cloned;
@@ -448,7 +483,15 @@
       for (const q of currentPool) {
         if (userAnswers[q.id] !== undefined) {
           answered++;
-          if (userAnswers[q.id] === q.ans) correct++;
+          let isRight = false;
+          if (q.type === 'msq') {
+            const selArr = Array.isArray(userAnswers[q.id]) ? [...userAnswers[q.id]].sort() : [];
+            const ansArr = [...q.ans].sort();
+            isRight = selArr.length === ansArr.length && selArr.every((v, i) => v === ansArr[i]);
+          } else {
+            isRight = userAnswers[q.id] === q.ans;
+          }
+          if (isRight) correct++;
           else wrong++;
         }
       }
@@ -491,7 +534,7 @@
     const xIcon = `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
 
     function renderLobby() {
-      const keys = ['final', 'others', 'all'];
+      const keys = ['final', 'others', 'all', 'midterm_msq'];
       sheetsGrid.innerHTML = keys.map(k => {
         const meta = MODE_META[k];
         const total = getQuestionsForMode(k).length;
@@ -530,6 +573,7 @@
       activeType = 'all';
       currentPool = preparePool(mode);
       clearAnswers();
+      for (const k of Object.keys(draftMSQ)) delete draftMSQ[k];
       document.querySelectorAll('.type-tab').forEach(t => {
         const active = t.dataset.type === 'all';
         t.className = active
@@ -611,7 +655,7 @@
       summaryBest.textContent = `${rec.bestCorrect} / ${total} (${rec.bestPct}%)`;
       summaryAttempts.textContent = String(rec.attempts);
       summaryRecordBadge.textContent = isNewBest ? 'رقم قياسي جديد!' : 'تم حفظ النتيجة';
-      nextSheetButtons.innerHTML = ['final', 'others', 'all'].map(k => {
+      nextSheetButtons.innerHTML = ['final', 'others', 'all', 'midterm_msq'].map(k => {
         const m = MODE_META[k];
         const r = savedStats[k];
         return `<button type="button" data-start-mode="${k}" class="rounded-xl border p-3 text-right ar-text transition ${k === activeMode ? 'bg-cyan-500/15 border-cyan-400 text-cyan-200' : 'bg-slate-950/70 hover:bg-slate-800 border-slate-700 text-slate-200'}"><span class="text-xs font-extrabold">${m.label}${k === activeMode ? ' (إعادة)' : ''}</span><p class="text-[11px] text-slate-400 mt-1">${r && r.attempts > 0 ? `أعلى درجة: ${r.bestPct}%` : 'لم يُحل بعد'}</p></button>`;
@@ -634,16 +678,66 @@
       questionsContainer.innerHTML = list.map((q, idx) => buildCard(q, idx + 1)).join('');
     }
 
+    const draftMSQ = {};
     function buildCard(q, displayNum) {
       const selected = userAnswers[q.id];
       const isAnswered = selected !== undefined;
-      const isCorrect = isAnswered && selected === q.ans;
+      let isCorrect = false;
+      if (isAnswered) {
+        if (q.type === 'msq') {
+          const selArr = Array.isArray(selected) ? [...selected].sort() : [];
+          const ansArr = [...q.ans].sort();
+          isCorrect = selArr.length === ansArr.length && selArr.every((v, i) => v === ansArr[i]);
+        } else {
+          isCorrect = selected === q.ans;
+        }
+      }
       const srcBadge = q.src === 'final'
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-cyan-500/15 text-cyan-300 border-cyan-500/30">Final</span>`
-        : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-indigo-500/15 text-indigo-300 border-indigo-500/30">3 Banks</span>`;
+        : q.src === 'midterm'
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/40">تبع الميدتيرم</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-indigo-500/15 text-indigo-300 border-indigo-500/30">3 Banks</span>`;
       const typeBadge = q.type === 'mcq'
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">MCQ</span>`
-        : `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">T / F</span>`;
+        : q.type === 'msq'
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">MSQ (اختر أكثر من إجابة)</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">T / F</span>`;
+
+      if (q.type === 'msq') {
+        const draft = draftMSQ[q.id] || [];
+        const optionsHTML = q.options.map(opt => {
+          const picked = isAnswered ? selected.includes(opt.key) : draft.includes(opt.key);
+          let btnClasses = picked
+            ? 'bg-amber-500/15 border-amber-400 text-amber-100 cursor-pointer'
+            : 'bg-slate-800/70 hover:bg-slate-800 border-slate-700/80 text-slate-200 cursor-pointer';
+          let iconHTML = '';
+          if (isAnswered) {
+            if (picked && isCorrect) { btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default'; iconHTML = checkIcon; }
+            else if (picked && !isCorrect) { btnClasses = 'bg-rose-500/15 border-rose-500 text-rose-200 cursor-default'; iconHTML = xIcon; }
+            else { btnClasses = 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-default opacity-70'; }
+          }
+          const box = `<span class="w-5 h-5 rounded border flex items-center justify-center text-[11px] font-extrabold shrink-0 ${picked ? 'bg-amber-400 border-amber-300 text-slate-950' : 'border-slate-600 text-transparent'}">✓</span>`;
+          return `<button type="button" data-qid="${q.id}" data-num="${displayNum}" data-val="${opt.key}" ${isAnswered ? 'disabled' : ''} class="msq-opt-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-left text-sm font-medium transition-all ${btnClasses}"><span class="flex items-center gap-3 min-w-0">${box}<span class="font-bold text-xs text-slate-400">${opt.key}.</span><span class="break-words">${opt.text}</span></span>${iconHTML}</button>`;
+        }).join('');
+        const submitBtnHTML = !isAnswered ? `
+          <div class="mt-3 flex justify-end">
+            <button type="button" data-submit-msq="${q.id}" data-num="${displayNum}" ${draft.length === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold transition ${draft.length === 0 ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer active:scale-95'}">تأكيد الإجابة / Submit</button>
+          </div>` : '';
+        const feedbackHTML = isAnswered ? `
+          <div class="mt-4 rounded-xl border p-3.5 fade-in ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'}">
+            <div class="flex items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+              ${isCorrect ? checkIcon : xIcon}
+              <span>${isCorrect ? 'Correct! / إجابة صحيحة' : 'Wrong! / إجابة خاطئة'}</span>
+            </div>
+          </div>` : '';
+        return `<article id="card-${q.id}" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-xs font-bold text-slate-400">Q${displayNum}</span>${srcBadge}${typeBadge}</div>
+          <h3 class="text-base font-semibold text-white leading-snug mb-1.5">${q.q}</h3>
+          <p class="text-sm text-slate-400 ar-text mb-4">${q.ar}</p>
+          <div class="grid grid-cols-1 gap-2">${optionsHTML}</div>${submitBtnHTML}${feedbackHTML}
+        </article>`;
+      }
+
       const options = q.type === 'mcq' ? q.options : [{ key: 'TRUE', text: 'TRUE / صح' }, { key: 'FALSE', text: 'FALSE / خطأ' }];
       const gridClass = q.type === 'tf' ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid grid-cols-1 gap-2.5';
       const optionsHTML = options.map(opt => {
@@ -680,6 +774,42 @@
     });
 
     questionsContainer.addEventListener('click', (e) => {
+      const msqOpt = e.target.closest('.msq-opt-btn');
+      if (msqOpt && !msqOpt.disabled) {
+        const qid = msqOpt.dataset.qid;
+        const num = msqOpt.dataset.num;
+        const val = msqOpt.dataset.val;
+        if (userAnswers[qid] !== undefined) return;
+        const cur = new Set(draftMSQ[qid] || []);
+        if (cur.has(val)) cur.delete(val); else cur.add(val);
+        draftMSQ[qid] = Array.from(cur);
+        const q = currentPool.find(item => item.id === qid);
+        const oldCard = document.getElementById(`card-${qid}`);
+        if (q && oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = buildCard(q, num).trim();
+          oldCard.replaceWith(wrapper.firstChild);
+        }
+        return;
+      }
+      const msqSubmit = e.target.closest('[data-submit-msq]');
+      if (msqSubmit && !msqSubmit.disabled) {
+        const qid = msqSubmit.dataset.submitMsq;
+        const num = msqSubmit.dataset.num;
+        const draft = draftMSQ[qid] || [];
+        if (draft.length === 0 || userAnswers[qid] !== undefined) return;
+        userAnswers[qid] = [...draft];
+        updateStats();
+        const q = currentPool.find(item => item.id === qid);
+        const oldCard = document.getElementById(`card-${qid}`);
+        if (q && oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = buildCard(q, num).trim();
+          oldCard.replaceWith(wrapper.firstChild);
+        }
+        renderSummary();
+        return;
+      }
       const btn = e.target.closest('.option-btn');
       if (!btn || btn.disabled) return;
       const qid = btn.dataset.qid;
