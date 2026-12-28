@@ -60,7 +60,7 @@
               <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">IoT Architecture &amp; Protocols (ITN702)</h1>
               <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 select-none">By B7R</span>
             </div>
-            <p id="headerSubtitle" class="text-xs text-slate-400">Select a mode to start • Final Only • 3 Banks • All Combined</p>
+            <p id="headerSubtitle" class="text-xs text-slate-400">Select a mode to start • Final Only • 3 Banks • Midterm MSQ</p>
           </div>
         </div>
 
@@ -125,12 +125,26 @@
         </button>
       </div>
 
-      <div id="sheetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="sheetsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <!-- 4th Compact Section: Essay Questions from All Sheets -->
+      <div class="pt-1">
+        <button type="button" data-start-mode="essay_all" class="group w-full text-left rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400/70 px-5 py-3.5 transition-all shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30 shrink-0">10 Questions</span>
+            <div class="ar-text">
+              <h3 class="text-base font-bold text-white">الاسئلة المقالي من كل الشيتات</h3>
+              <p class="text-xs text-slate-400">الأسئلة بالإجابة (إنجليزي وعربي) بدون اختيارات أو خانات إضافية</p>
+            </div>
+          </div>
+          <span class="self-end sm:self-auto px-3.5 py-1.5 rounded-xl bg-emerald-500/15 group-hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-bold transition shrink-0">عرض الأسئلة ←</span>
+        </button>
+      </div>
     </section>
 
     <!-- ==================== VIEW 2: QUIZ VIEW ==================== -->
     <section id="quizView" class="hidden space-y-5 fade-in">
-      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
             <span id="activeSheetBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Final Exam</span>
@@ -140,11 +154,10 @@
         </div>
 
         <!-- Question Type Sub-filters -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button data-type="all" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900">All</button>
-          <button data-type="mcq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">MCQ</button>
-          <button data-type="tf" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">True / False</button>
-          <button data-type="msq" class="type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-amber-950/50 border-amber-500/40 text-amber-200 hover:bg-amber-900/50">MSQ (تبع الميدتيرم)</button>
+        <div id="typeFiltersWrapper" class="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
+          <button data-type="all" class="type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-200 border-slate-200 text-slate-900">All</button>
+          <button data-type="mcq" class="type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">MCQ</button>
+          <button data-type="tf" class="type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">True / False</button>
           <span id="visibleCount" class="text-xs text-slate-400 ml-1">0 questions</span>
         </div>
       </div>
@@ -241,8 +254,8 @@
     const MODE_META = {
       final: { key: 'final', title: 'Final Exam Bank', label: 'Final Only', desc: 'Bank_Fin_Exam_IOT (T/F & MCQ)', badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' },
       others: { key: 'others', title: 'Other 3 Banks', label: '3 Banks', desc: 'BankQ1 + Mid + BankQ2 (Deduplicated)', badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
-      all: { key: 'all', title: 'All Questions Combined', label: 'All Combined', desc: 'Final + 3 Banks + Midterm MSQ', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
       midterm_msq: { key: 'midterm_msq', title: 'تبع الميدتيرم — MSQ Section', label: 'تبع الميدتيرم (MSQ)', desc: 'Multiple Select Questions (23 Questions)', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+      essay_all: { key: 'essay_all', title: 'الاسئلة المقالي من كل الشيتات', label: 'مقالي / Essay', desc: '10 Definitions (EN & AR)', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
     };
 
     const FINAL_QUESTIONS = [
@@ -270,7 +283,7 @@
       { id: 'f-tf-21', src: 'final', type: 'tf', q: 'The Domain Model describes the main entities in an IoT environment and the relationships between them.', ar: 'يصف نموذج المجال الكيانات الرئيسية في بيئة إنترنت الأشياء والعلاقات بينها.', ans: 'TRUE' },
       { id: 'f-tf-22', src: 'final', type: 'tf', q: 'The Information Model focuses on the physical location of devices only and does not describe data attributes.', ar: 'يركز نموذج المعلومات على الموقع المادي للأجهزة فقط ولا يصف خصائص البيانات.', ans: 'FALSE' },
       { id: 'f-tf-23', src: 'final', type: 'tf', q: 'IPv4 addresses are 32 bits long.', ar: 'يبلغ طول عناوين IPv4 عدد 32 بت.', ans: 'TRUE' },
-      { id: 'f-tf-24', src: 'final', type: 'tf', q: 'Each IPv4 octet has a value ranging from 0 to 255.', ar: 'تتراوح قيمة كل جزء (Octet) في عنوان IPv4 من 0 إلى 255.', ans: 'TRUE' },
+      { id: 'f-tf-24', src: 'final', type: 'tf', q: 'Each IPv4 octet has a value ranging from 0 to 255.', ar: 'تتراوح قيمة كل جزء (Octet) في عنوان IPv4 من 0 إلى 255 (قيمتان طرفيتان).', ans: 'TRUE' },
       { id: 'f-tf-25', src: 'final', type: 'tf', q: 'The IPv4 address 192.168.1.10/24 uses the first 24 bits as the network portion.', ar: 'يستخدم عنوان IPv4 192.168.1.10/24 أول 24 بت لتمثيل جزء الشبكة.', ans: 'TRUE' },
       { id: 'f-tf-26', src: 'final', type: 'tf', q: 'Private IPv4 addresses are directly routable over the public Internet.', ar: 'يمكن توجيه عناوين IPv4 الخاصة مباشرةً عبر الإنترنت العام.', ans: 'FALSE' },
       { id: 'f-tf-27', src: 'final', type: 'tf', q: 'IPv6 uses 128-bit addresses.', ar: 'يستخدم IPv6 عناوين بطول 128 بت.', ans: 'TRUE' },
@@ -409,7 +422,79 @@
       { id: 'm-msq-23', src: 'midterm', type: 'msq', q: 'Which communication models are included in the IoT Functional Architecture topics?', ar: 'ما أنماط الاتصال التي تتضمنها موضوعات المعمارية الوظيفية لإنترنت الأشياء؟', options: [{ key: 'A', text: 'Device-to-Device (D2D)' }, { key: 'B', text: 'Device-to-Gateway (D2G)' }, { key: 'C', text: 'Device-to-Cloud (D2C)' }, { key: 'D', text: 'Gateway-to-Cloud' }, { key: 'E', text: 'Edge-to-Cloud' }], ans: ['A', 'B', 'C', 'D', 'E'] },
     ];
 
-    const ALL_QUESTIONS = [...FINAL_QUESTIONS, ...OTHER_QUESTIONS, ...MSQ_QUESTIONS];
+
+    const ESSAY_ALL_QUESTIONS = [
+      {
+        id: 'e-1', type: 'essay_view',
+        term: 'Internet of Things (IoT)',
+        en: 'A system of physical objects equipped with sensors, processing units, and communication capabilities to collect, exchange, and process data and perform actions based on that data.',
+        ar: 'نظام يتكون من أشياء مادية مزودة بحساسات ووحدات معالجة ووسائل اتصال بهدف جمع البيانات وتبادلها ومعالجتها وتنفيذ إجراءات بناءً عليها.',
+        srcLabel: 'Final Bank & Mid Bank'
+      },
+      {
+        id: 'e-2', type: 'essay_view',
+        term: 'IoT Gateway',
+        en: 'An intermediate device or system that connects IoT devices to other networks, servers, or cloud platforms. It may perform protocol translation, data aggregation, filtering, and local processing.',
+        ar: 'جهاز أو نظام وسيط يربط أجهزة إنترنت الأشياء بالشبكات الأخرى أو الخوادم أو المنصات السحابية، ويمكنها تنفيذ ترجمة البروتوكولات وتجميع البيانات وتصفيتها ومعالجتها محلياً.',
+        srcLabel: 'Final Bank & Mid Bank'
+      },
+      {
+        id: 'e-3', type: 'essay_view',
+        term: 'Domain Model',
+        en: 'Describes the main entities in an IoT environment and the relationships between them.',
+        ar: 'نموذج يصف الكيانات الأساسية الموجودة في بيئة إنترنت الأشياء والعلاقات التي تربط هذه الكيانات ببعضها.',
+        srcLabel: 'Final Bank'
+      },
+      {
+        id: 'e-4', type: 'essay_view',
+        term: 'Information Model',
+        en: 'Defines the structure, meaning, attributes, and relationships of the information exchanged in an IoT system.',
+        ar: 'نموذج يحدد بنية المعلومات المتبادلة في نظام إنترنت الأشياء ومعناها وخصائصها والعلاقات بينها.',
+        srcLabel: 'Final Bank'
+      },
+      {
+        id: 'e-5', type: 'essay_view',
+        term: 'MQTT Broker',
+        en: 'The central component that receives messages published by clients and distributes them to clients subscribed to the corresponding Topics.',
+        ar: 'المكون المركزي الذي يستقبل الرسائل المنشورة من العملاء ويوزعها على العملاء المشتركين في موضوعات الاتصال (Topics) المناسبة.',
+        srcLabel: 'Final Bank'
+      },
+      {
+        id: 'e-6', type: 'essay_view',
+        term: 'Raspberry Pi',
+        en: 'A Single-Board Computer (SBC) that can run a complete operating system such as Linux, execute programs, connect to networks, and interact with external electronic devices.',
+        ar: 'حاسوب أحادي اللوحة (SBC) يمكنه تشغيل نظام تشغيل كامل مثل Linux، وتنفيذ البرامج، والاتصال بالشبكات، والتعامل مع الأجهزة الإلكترونية الخارجية.',
+        srcLabel: 'Final Bank'
+      },
+      {
+        id: 'e-7', type: 'essay_view',
+        term: 'Sensor',
+        en: 'A component that detects a physical or chemical phenomenon and converts it into a signal that a system can process.',
+        ar: 'مكون يكتشف ظاهرة فيزيائية أو كيميائية ويحولها إلى إشارة يمكن للنظام معالجتها.',
+        srcLabel: 'Mid Bank'
+      },
+      {
+        id: 'e-8', type: 'essay_view',
+        term: 'Actuator',
+        en: 'A component that converts an electrical command into a physical action, such as movement or switching.',
+        ar: 'مكون يحول أمراً كهربائياً إلى فعل مادي مثل الحركة أو فتح وإغلاق دائرة كهربائية.',
+        srcLabel: 'Mid Bank'
+      },
+      {
+        id: 'e-9', type: 'essay_view',
+        term: 'Three-Layer Architecture',
+        en: 'An IoT architectural model consisting of the Perception Layer, Network Layer, and Application Layer. Each layer performs a specific function in collecting, transmitting, and using data.',
+        ar: 'نموذج معماري لإنترنت الأشياء يتكون من ثلاث طبقات: طبقة الإدراك، وطبقة الشبكة، وطبقة التطبيقات. وتؤدي كل طبقة وظيفة محددة في جمع البيانات ونقلها والاستفادة منها.',
+        srcLabel: 'Mid Bank'
+      },
+      {
+        id: 'e-10', type: 'essay_view',
+        term: 'Edge Computing',
+        en: 'A processing approach that performs data processing close to IoT devices instead of sending all raw data to the Cloud.',
+        ar: 'أسلوب لمعالجة البيانات بالقرب من أجهزة إنترنت الأشياء بدلاً من إرسال جميع البيانات الخام إلى السحابة لمعالجتها.',
+        srcLabel: 'Mid Bank'
+      },
+    ];
 
     const STORAGE_KEY = 'b7r_iot_quiz_stats_v1';
     const LETTERS = ['A', 'B', 'C', 'D'];
@@ -436,7 +521,8 @@
       if (mode === 'final') return FINAL_QUESTIONS;
       if (mode === 'others') return OTHER_QUESTIONS;
       if (mode === 'midterm_msq') return MSQ_QUESTIONS;
-      return ALL_QUESTIONS;
+      if (mode === 'essay_all') return ESSAY_ALL_QUESTIONS;
+      return FINAL_QUESTIONS;
     }
 
     function shuffleArray(arr) {
@@ -452,7 +538,7 @@
         ...q,
         options: q.options ? q.options.map(o => ({ ...o })) : undefined
       }));
-      shuffleArray(cloned);
+      if (mode !== 'essay_all') shuffleArray(cloned);
       const MSQ_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
       for (const q of cloned) {
         if (q.type === 'mcq' && q.options) {
@@ -511,6 +597,7 @@
     const activeSheetBestText = document.getElementById('activeSheetBestText');
     const questionsContainer = document.getElementById('questionsContainer');
     const emptyState = document.getElementById('emptyState');
+    const typeFiltersWrapper = document.getElementById('typeFiltersWrapper');
     const visibleCountEl = document.getElementById('visibleCount');
     const statAnsweredEl = document.getElementById('statAnswered');
     const statCorrectEl = document.getElementById('statCorrect');
@@ -534,7 +621,7 @@
     const xIcon = `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
 
     function renderLobby() {
-      const keys = ['final', 'others', 'all', 'midterm_msq'];
+      const keys = ['final', 'others', 'midterm_msq'];
       sheetsGrid.innerHTML = keys.map(k => {
         const meta = MODE_META[k];
         const total = getQuestionsForMode(k).length;
@@ -577,19 +664,25 @@
       document.querySelectorAll('.type-tab').forEach(t => {
         const active = t.dataset.type === 'all';
         t.className = active
-          ? 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900'
-          : 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+          ? 'type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-200 border-slate-200 text-slate-900'
+          : 'type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
       });
       const meta = MODE_META[mode];
       lobbyView.classList.add('hidden');
       quizView.classList.remove('hidden');
-      quizScoreboard.classList.remove('hidden');
+      if (mode === 'essay_all') {
+        quizScoreboard.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+      } else {
+        quizScoreboard.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      }
       backToSheetsBtn.classList.remove('hidden');
-      resetBtn.classList.remove('hidden');
       headerSubtitle.textContent = `${meta.label}: ${meta.title} • ${currentPool.length} Questions`;
       activeSheetBadge.textContent = meta.label;
       activeSheetBadge.className = `px-2.5 py-0.5 rounded-md text-xs font-bold border ${meta.badgeClass}`;
       activeSheetTitle.textContent = meta.title;
+      if (mode === 'midterm_msq' || mode === 'essay_all') { typeFiltersWrapper.classList.add('hidden'); } else { typeFiltersWrapper.classList.remove('hidden'); }
       updateBestLabel();
       updateStats();
       renderQuestions();
@@ -604,13 +697,17 @@
       quizScoreboard.classList.add('hidden');
       backToSheetsBtn.classList.add('hidden');
       resetBtn.classList.add('hidden');
-      headerSubtitle.textContent = 'Select a mode to start • Final Only • 3 Banks • All Combined';
+      headerSubtitle.textContent = 'Select a mode to start • Final Only • 3 Banks • Midterm MSQ';
       renderLobby();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function updateBestLabel() {
       const total = currentPool.length;
+      if (activeMode === 'essay_all') {
+        activeSheetBestText.textContent = 'للمذاكرة والمراجعة فقط — بدون اختيارات أو درجات';
+        return;
+      }
       const rec = savedStats[activeMode];
       activeSheetBestText.textContent = (rec && rec.attempts > 0)
         ? `أعلى درجة سابقة: ${rec.bestCorrect} / ${total} (${rec.bestPct}%) • محاولات: ${rec.attempts}`
@@ -645,6 +742,7 @@
     }
 
     function renderSummary() {
+      if (activeMode === 'essay_all') { sheetSummaryCard.classList.add('hidden'); return; }
       const { total, correct, pct, isComplete } = computeProgress();
       if (!isComplete) { sheetSummaryCard.classList.add('hidden'); return; }
       const isNewBest = recordAttemptIfComplete();
@@ -655,7 +753,7 @@
       summaryBest.textContent = `${rec.bestCorrect} / ${total} (${rec.bestPct}%)`;
       summaryAttempts.textContent = String(rec.attempts);
       summaryRecordBadge.textContent = isNewBest ? 'رقم قياسي جديد!' : 'تم حفظ النتيجة';
-      nextSheetButtons.innerHTML = ['final', 'others', 'all', 'midterm_msq'].map(k => {
+      nextSheetButtons.innerHTML = ['final', 'others', 'midterm_msq'].map(k => {
         const m = MODE_META[k];
         const r = savedStats[k];
         return `<button type="button" data-start-mode="${k}" class="rounded-xl border p-3 text-right ar-text transition ${k === activeMode ? 'bg-cyan-500/15 border-cyan-400 text-cyan-200' : 'bg-slate-950/70 hover:bg-slate-800 border-slate-700 text-slate-200'}"><span class="text-xs font-extrabold">${m.label}${k === activeMode ? ' (إعادة)' : ''}</span><p class="text-[11px] text-slate-400 mt-1">${r && r.attempts > 0 ? `أعلى درجة: ${r.bestPct}%` : 'لم يُحل بعد'}</p></button>`;
@@ -680,6 +778,20 @@
 
     const draftMSQ = {};
     function buildCard(q, displayNum) {
+      if (q.type === 'essay_view') {
+        return `<article id="card-${q.id}" class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-emerald-400">Q${displayNum}</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">مقالي / Definition</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">${q.srcLabel}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Define: ${q.term}</h3>
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5 space-y-2">
+            <p class="text-sm text-slate-200 leading-relaxed">${q.en}</p>
+            <p class="text-sm text-slate-400 ar-text leading-relaxed">${q.ar}</p>
+          </div>
+        </article>`;
+      }
       const selected = userAnswers[q.id];
       const isAnswered = selected !== undefined;
       let isCorrect = false;
@@ -843,8 +955,8 @@
         document.querySelectorAll('.type-tab').forEach(t => {
           const active = t.dataset.type === activeType;
           t.className = active
-            ? 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-200 border-slate-200 text-slate-900'
-            : 'type-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+            ? 'type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-200 border-slate-200 text-slate-900'
+            : 'type-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
         });
         renderQuestions();
       });
