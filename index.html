@@ -712,8 +712,9 @@
             : 'bg-slate-800/70 hover:bg-slate-800 border-slate-700/80 text-slate-200 cursor-pointer';
           let iconHTML = '';
           if (isAnswered) {
-            if (picked && isCorrect) { btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default'; iconHTML = checkIcon; }
-            else if (picked && !isCorrect) { btnClasses = 'bg-rose-500/15 border-rose-500 text-rose-200 cursor-default'; iconHTML = xIcon; }
+            const isRightOpt = q.ans.includes(opt.key);
+            if (isRightOpt) { btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default'; iconHTML = checkIcon; }
+            else if (picked && !isRightOpt) { btnClasses = 'bg-rose-500/15 border-rose-500 text-rose-200 cursor-default'; iconHTML = xIcon; }
             else { btnClasses = 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-default opacity-70'; }
           }
           const box = `<span class="w-5 h-5 rounded border flex items-center justify-center text-[11px] font-extrabold shrink-0 ${picked ? 'bg-amber-400 border-amber-300 text-slate-950' : 'border-slate-600 text-transparent'}">✓</span>`;
@@ -723,11 +724,16 @@
           <div class="mt-3 flex justify-end">
             <button type="button" data-submit-msq="${q.id}" data-num="${displayNum}" ${draft.length === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold transition ${draft.length === 0 ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer active:scale-95'}">تأكيد الإجابة / Submit</button>
           </div>` : '';
+        const correctLabels = q.ans.map(k => {
+          const found = q.options.find(o => o.key === k);
+          return found ? `${k}. ${found.text}` : k;
+        }).join(' • ');
         const feedbackHTML = isAnswered ? `
           <div class="mt-4 rounded-xl border p-3.5 fade-in ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'}">
-            <div class="flex items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+            <div class="flex flex-wrap items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
               ${isCorrect ? checkIcon : xIcon}
               <span>${isCorrect ? 'Correct! / إجابة صحيحة' : 'Wrong! / إجابة خاطئة'}</span>
+              ${!isCorrect ? `<span class="ml-auto text-xs font-semibold text-emerald-300 ar-text">الإجابة الصح: ${correctLabels}</span>` : ''}
             </div>
           </div>` : '';
         return `<article id="card-${q.id}" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 shadow-sm">
@@ -744,18 +750,22 @@
         let btnClasses = 'bg-slate-800/70 hover:bg-slate-800 border-slate-700/80 text-slate-200 cursor-pointer';
         let iconHTML = '';
         if (isAnswered) {
-          if (opt.key === selected && isCorrect) { btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default'; iconHTML = checkIcon; }
+          if (opt.key === q.ans) { btnClasses = 'bg-emerald-500/15 border-emerald-500 text-emerald-200 cursor-default'; iconHTML = checkIcon; }
           else if (opt.key === selected && !isCorrect) { btnClasses = 'bg-rose-500/15 border-rose-500 text-rose-200 cursor-default'; iconHTML = xIcon; }
           else { btnClasses = 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-default opacity-70'; }
         }
         const keyBadge = q.type === 'mcq' ? `<span class="w-7 h-7 rounded-lg bg-slate-950/60 border border-slate-700/70 flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>` : '';
         return `<button type="button" data-qid="${q.id}" data-num="${displayNum}" data-val="${opt.key}" ${isAnswered ? 'disabled' : ''} class="option-btn w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left text-sm font-medium transition-all ${btnClasses}"><span class="flex items-center gap-3 min-w-0">${keyBadge}<span class="break-words">${opt.text}</span></span>${iconHTML}</button>`;
       }).join('');
+      const correctDisplay = q.type === 'mcq'
+        ? (q.options.find(o => o.key === q.ans) ? `${q.ans} — ${q.options.find(o => o.key === q.ans).text}` : q.ans)
+        : (q.ans === 'TRUE' ? 'TRUE / صح' : 'FALSE / خطأ');
       const feedbackHTML = isAnswered ? `
         <div class="mt-4 rounded-xl border p-3.5 fade-in ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'}">
-          <div class="flex items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+          <div class="flex flex-wrap items-center gap-2 text-sm font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
             ${isCorrect ? checkIcon : xIcon}
             <span>${isCorrect ? 'Correct! / إجابة صحيحة' : 'Wrong! / إجابة خاطئة'}</span>
+            ${!isCorrect ? `<span class="ml-auto text-xs font-semibold text-emerald-300">Answer: ${correctDisplay}</span>` : ''}
           </div>
         </div>` : '';
       return `<article id="card-${q.id}" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 shadow-sm">
